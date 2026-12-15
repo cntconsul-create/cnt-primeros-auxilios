@@ -4,8 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1E3A8A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CNT Primeros Auxilios" />
   <title>CNT MÉXICO - Academia de Primeros Auxilios (100 Niveles)</title>
-  <link rel="manifest" href="manifest.json" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./logo-cnt.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
@@ -104,365 +108,475 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- BARRA SUPERIOR FIJA -->
-  <header class="sticky top-0 z-30 bg-blue-950 text-white border-b-4 border-red-700 px-3 sm:px-6 py-2.5 shadow-md">
-    <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <img src="./logo-cnt.png" alt="Logo Cnt Mexico" onerror="this.style.display='none'" class="w-10 h-10 rounded-xl bg-white p-0.5 object-contain shrink-0" />
-        <div class="leading-tight">
-          <div class="font-black text-white text-sm sm:text-base tracking-tight">CNT MÉXICO</div>
-          <div class="text-[11px] font-bold text-red-300 uppercase tracking-wider">Primeros Auxilios • 2026</div>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-1.5 sm:gap-2.5">
-        <button id="btn-install-pwa" type="button" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[11px] px-2.5 py-1.5 rounded-xl border border-emerald-400 transition">
-          📲 Instalar App
-        </button>
-        <button id="btn-open-register" type="button" class="bg-red-700 hover:bg-red-600 text-white font-black text-[11px] px-2.5 py-1.5 rounded-xl border border-red-500 transition">
-          📝 Registro
-        </button>
-
-        <div class="flex items-center gap-1 bg-blue-900 border border-blue-700 px-2 py-1 rounded-xl" title="Racha de días">
-          <span class="text-sm sm:text-base">🔥</span>
-          <span id="top-streak" class="font-extrabold text-amber-300 text-xs sm:text-sm">1</span>
-        </div>
-
-        <div class="flex items-center gap-1 bg-blue-900 border border-blue-700 px-2 py-1 rounded-xl" title="Puntos de Experiencia">
-          <span class="text-sm sm:text-base">⚡</span>
-          <span id="top-xp" class="font-extrabold text-emerald-300 text-xs sm:text-sm">0</span>
-        </div>
-
-        <div class="flex items-center gap-1 bg-red-900/80 border border-red-700 px-2 py-1 rounded-xl" title="Vidas disponibles">
-          <span class="text-sm sm:text-base">❤️</span>
-          <span id="top-hearts" class="font-extrabold text-white text-xs sm:text-sm">5</span>
-        </div>
-
-        <button id="btn-sound-toggle" type="button" class="p-2 rounded-xl bg-blue-900 hover:bg-blue-800 border border-blue-700 text-white font-bold text-xs sm:text-sm transition" title="Activar/Silenciar sonido">
-          🔊
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- CONTENIDO PRINCIPAL -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 pt-4 pb-28">
-
-    <!-- PESTAÑA 1: RUTA DE APRENDIZAJE (100 NIVELES) -->
-    <section id="tab-learn" class="space-y-6">
-      <div class="bg-white rounded-2xl border-2 border-blue-900/15 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <!-- PANTALLA PRINCIPAL DE REGISTRO E INICIO DE SESIÓN -->
+  <div id="auth-gate" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-950 via-blue-900 to-red-900 p-4">
+    <div class="w-full max-w-lg bg-white rounded-3xl shadow-2xl border-4 border-white/90 overflow-hidden animate-pop">
+      <div class="bg-blue-950 text-white px-6 py-5 border-b-4 border-red-700 flex items-center gap-3.5">
+        <img src="./logo-cnt.png" alt="Logo Cnt Mexico" onerror="this.style.display='none'" class="w-12 h-12 rounded-2xl bg-white p-1 object-contain shrink-0" />
         <div>
-          <span class="inline-block text-xs font-black uppercase tracking-wider text-red-700 bg-red-50 border border-red-200 px-2.5 py-0.5 rounded-full mb-1">
-            Manual Integral del Participante • Edición Final 2026
-          </span>
-          <h1 class="text-lg sm:text-xl font-black text-blue-950">Ruta de Certificación: Primer Respondiente</h1>
-          <p class="text-xs sm:text-sm text-slate-600 font-semibold">Autor: TAMP José Carlos Neri Torres • Cnt Mexico • 100 Niveles • 7 Dinámicas</p>
-        </div>
-        <div class="sm:w-60">
-          <div class="flex justify-between text-xs font-extrabold text-blue-950 mb-1">
-            <span>Progreso Total</span>
-            <span id="global-progress-text">0 / 100</span>
-          </div>
-          <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
-            <div id="global-progress-bar" class="h-full bg-gradient-to-r from-emerald-600 to-green-600 rounded-full transition-all duration-500" style="width: 0%"></div>
-          </div>
-          <div class="mt-2 flex justify-between items-center">
-            <button id="btn-practice-dynamics" type="button" class="text-xs font-extrabold text-blue-900 hover:text-blue-700 underline">
-              🎯 7 Dinámicas
-            </button>
-            <button id="btn-jump-current" type="button" class="text-xs font-extrabold text-red-700 hover:text-red-800 underline">
-              Nivel actual ↓
-            </button>
-          </div>
+          <div class="text-[11px] font-black uppercase tracking-wider text-amber-300">Cnt Mexico • Academia Interactiva</div>
+          <h1 class="text-lg sm:text-xl font-black leading-tight">Primeros Auxilios • 100 Niveles</h1>
+          <p class="text-xs text-blue-200 font-semibold">Registra tus datos o inicia sesión para guardar tu avance</p>
         </div>
       </div>
 
-      <!-- Tarjeta Promocional del Manual Digital / Impreso -->
-      <div class="bg-gradient-to-r from-blue-950 via-blue-900 to-red-800 text-white rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <div class="text-[11px] font-black uppercase tracking-wider text-amber-300">Material Oficial Cnt Mexico</div>
-          <div class="text-sm sm:text-base font-black">Manual Integral: Primeros Auxilios para Todos (Ed. 2026)</div>
-          <div class="text-xs text-blue-100 font-semibold">Solicítalo en formato digital o impreso vía WhatsApp 735 346 1113</div>
-        </div>
-        <div class="flex flex-wrap gap-2 shrink-0">
-          <button type="button" data-order-manual="Digital" class="duo-btn px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 border-emerald-900 text-white font-black text-xs">
-            💻 Pedir Digital
-          </button>
-          <button type="button" data-order-manual="Impreso" class="duo-btn px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border-slate-300 text-blue-950 font-black text-xs">
-            📘 Pedir Impreso
-          </button>
-        </div>
-      </div>
-
-      <div id="modules-container" class="space-y-10"></div>
-    </section>
-
-    <!-- PESTAÑA 2: 4 MINIJUEGOS ESPECIALES -->
-    <section id="tab-games" class="hidden space-y-5">
-      <div class="bg-gradient-to-r from-blue-950 via-blue-900 to-red-800 text-white rounded-2xl p-5 shadow-md border-b-4 border-red-900">
-        <span class="inline-block text-[11px] font-black uppercase tracking-wider bg-white/15 px-3 py-0.5 rounded-full mb-1">
-          Entrenamiento Táctico • Estilo Duolingo
-        </span>
-        <h2 class="text-xl sm:text-2xl font-black">4 Minijuegos Especiales de Primeros Auxilios</h2>
-        <p class="text-xs sm:text-sm text-blue-100 font-semibold mt-1">
-          Pon a prueba tus reflejos, toma de decisiones en escena, velocidad clínica y comunicación en emergencias.
-        </p>
-      </div>
-
-      <div id="minigames-hub" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="bg-white rounded-2xl border-2 border-blue-900/15 p-5 shadow-sm flex flex-col justify-between space-y-4">
-          <div class="flex items-start gap-3.5">
-            <div class="w-14 h-14 rounded-2xl bg-blue-900 text-white flex items-center justify-center text-3xl shrink-0 shadow">⚡</div>
-            <div>
-              <div class="flex items-center gap-2">
-                <h3 class="text-lg font-black text-blue-950">Parejas Locas</h3>
-                <span class="text-[10px] font-black uppercase bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">60 seg</span>
-              </div>
-              <p class="text-xs text-slate-600 font-semibold mt-1">
-                Tablero cronometrado con reposición continua de pares clínicos, multiplicador de combo y récord de puntos.
-              </p>
-              <div class="mt-2 text-xs font-extrabold text-blue-900">
-                🏆 Récord personal: <span id="record-match-madness">0</span> pts
-              </div>
-            </div>
+      <div class="p-5 sm:p-6 space-y-5">
+        <!-- LLAMADO A LA ACCIÓN SENTIMENTAL -->
+        <div class="rounded-2xl bg-gradient-to-r from-red-50 via-rose-50 to-blue-50 border-l-4 border-red-700 p-4 space-y-1.5 shadow-sm">
+          <div class="text-[11px] font-black uppercase tracking-wider text-red-700 flex items-center gap-1.5">
+            <span>❤️</span>
+            <span>Porque el tiempo no espera cuando quien importa está en riesgo</span>
           </div>
-          <button type="button" data-launch-minigame="match-madness" class="duo-btn w-full py-3 rounded-xl bg-blue-900 hover:bg-blue-800 border-blue-950 text-white font-black text-xs uppercase tracking-wider">
-            Jugar Parejas Locas
-          </button>
-        </div>
-
-        <div class="bg-white rounded-2xl border-2 border-blue-900/15 p-5 shadow-sm flex flex-col justify-between space-y-4">
-          <div class="flex items-start gap-3.5">
-            <div class="w-14 h-14 rounded-2xl bg-emerald-700 text-white flex items-center justify-center text-3xl shrink-0 shadow">🧭</div>
-            <div>
-              <div class="flex items-center gap-2">
-                <h3 class="text-lg font-black text-blue-950">Aventuras en Escena</h3>
-                <span class="text-[10px] font-black uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Exploración</span>
-              </div>
-              <p class="text-xs text-slate-600 font-semibold mt-1">
-                Recorre paso a paso un escenario de accidente vial o emergencia en el hogar evaluando 3 S, 9-1-1, XABCDE y maniobras salvavidas.
-              </p>
-              <div class="mt-2 text-xs font-extrabold text-emerald-700">
-                🗺️ Misiones Interactivas Disponibles
-              </div>
-            </div>
-          </div>
-          <button type="button" data-launch-minigame="adventures" class="duo-btn w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 border-emerald-900 text-white font-black text-xs uppercase tracking-wider">
-            Iniciar Aventura
-          </button>
-        </div>
-
-        <div class="bg-white rounded-2xl border-2 border-blue-900/15 p-5 shadow-sm flex flex-col justify-between space-y-4">
-          <div class="flex items-start gap-3.5">
-            <div class="w-14 h-14 rounded-2xl bg-red-700 text-white flex items-center justify-center text-3xl shrink-0 shadow">⏱️</div>
-            <div>
-              <div class="flex items-center gap-2">
-                <h3 class="text-lg font-black text-blue-950">Desafío Contrarreloj</h3>
-                <span class="text-[10px] font-black uppercase bg-red-100 text-red-800 px-2 py-0.5 rounded-full">45 seg + Bonus</span>
-              </div>
-              <p class="text-xs text-slate-600 font-semibold mt-1">
-                Ronda relámpago de alta presión: responde rápido antes de que se agote la barra; cada acierto suma puntos y +3 segundos extra.
-              </p>
-              <div class="mt-2 text-xs font-extrabold text-red-700">
-                🏆 Récord personal: <span id="record-ramp-up">0</span> pts
-              </div>
-            </div>
-          </div>
-          <button type="button" data-launch-minigame="ramp-up" class="duo-btn w-full py-3 rounded-xl bg-red-700 hover:bg-red-600 border-red-950 text-white font-black text-xs uppercase tracking-wider">
-            Iniciar Contrarreloj
-          </button>
-        </div>
-
-        <div class="bg-white rounded-2xl border-2 border-blue-900/15 p-5 shadow-sm flex flex-col justify-between space-y-4">
-          <div class="flex items-start gap-3.5">
-            <div class="w-14 h-14 rounded-2xl bg-indigo-900 text-white flex items-center justify-center text-3xl shrink-0 shadow">🎭</div>
-            <div>
-              <div class="flex items-center gap-2">
-                <h3 class="text-lg font-black text-blue-950">Cuentos y Roleplay</h3>
-                <span class="text-[10px] font-black uppercase bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full">Audio + Diálogo</span>
-              </div>
-              <p class="text-xs text-slate-600 font-semibold mt-1">
-                Historias clínicas con diálogos entre el operador del 9-1-1, testigos y el Primer Respondiente con narración de voz.
-              </p>
-              <div class="mt-2 text-xs font-extrabold text-indigo-900">
-                🎙️ Historias Clínicas Guiadas
-              </div>
-            </div>
-          </div>
-          <button type="button" data-launch-minigame="stories" class="duo-btn w-full py-3 rounded-xl bg-indigo-900 hover:bg-indigo-800 border-indigo-950 text-white font-black text-xs uppercase tracking-wider">
-            Entrar a Roleplay
-          </button>
-        </div>
-      </div>
-
-      <div id="minigame-arena" class="hidden bg-white rounded-3xl border-2 border-blue-900/20 p-4 sm:p-6 shadow-lg space-y-4"></div>
-    </section>
-
-    <!-- PESTAÑA 3: MANUAL RÁPIDO DE CONSULTA -->
-    <section id="tab-manual" class="hidden space-y-5">
-      <div class="bg-gradient-to-r from-red-800 to-blue-950 text-white rounded-2xl p-5 shadow-md space-y-3">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-black">Manual Rápido de Referencia Clínica</h2>
-          <p class="text-xs sm:text-sm text-red-100 font-semibold mt-1">
-            Síntesis operativa basada en el Manual Integral del Participante: Primeros Auxilios para Todos (Edición Final 2026) – TAMP José Carlos Neri Torres.
+          <p class="text-xs sm:text-sm font-bold text-blue-950 leading-relaxed">
+            Ojalá nunca tengas que usarlo, pero si llega ese instante, que tus manos sepan qué hacer. Regístrate hoy y prepárate para proteger la vida de quienes más quieres.
           </p>
         </div>
-        <input id="manual-search" type="text" placeholder="Buscar protocolo (ej. XABCDE, RCP, CAMALEÓN, Torniquete, Regla de los 9)..."
-          class="w-full px-4 py-2.5 rounded-xl text-slate-800 text-sm font-bold placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-red-300" />
-        <div class="flex flex-wrap gap-2 pt-1">
-          <button type="button" data-order-manual="Digital" class="duo-btn px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 border-emerald-900 text-white font-black text-xs">
-            💻 Adquirir Manual Digital
+
+        <!-- Selector Registro / Iniciar Sesión -->
+        <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1.5 rounded-2xl">
+          <button id="auth-tab-register" type="button" class="py-2.5 rounded-xl bg-blue-950 text-white font-black text-xs sm:text-sm transition">
+            📝 Crear Cuenta / Registro
           </button>
-          <button type="button" data-order-manual="Impreso" class="duo-btn px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border-slate-300 text-blue-950 font-black text-xs">
-            📘 Adquirir Manual Impreso
+          <button id="auth-tab-login" type="button" class="py-2.5 rounded-xl text-slate-600 hover:text-blue-950 font-black text-xs sm:text-sm transition">
+            🔑 Iniciar Sesión
+          </button>
+        </div>
+
+        <!-- Formulario de Registro -->
+        <form id="gate-register-form" class="space-y-3">
+          <div>
+            <label for="gate-reg-name" class="block text-xs font-extrabold text-blue-950 mb-1">Nombre completo *</label>
+            <input id="gate-reg-name" type="text" required placeholder="Ej. José Carlos Neri"
+              class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 text-sm font-bold focus:outline-none focus:border-blue-900" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="gate-reg-whatsapp" class="block text-xs font-extrabold text-blue-950 mb-1">WhatsApp (10 dígitos) *</label>
+              <input id="gate-reg-whatsapp" type="tel" required placeholder="Ej. 735 000 0000"
+                class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 text-sm font-bold focus:outline-none focus:border-blue-900" />
+            </div>
+            <div>
+              <label for="gate-reg-email" class="block text-xs font-extrabold text-blue-950 mb-1">Correo electrónico</label>
+              <input id="gate-reg-email" type="email" placeholder="correo@ejemplo.com"
+                class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 text-sm font-bold focus:outline-none focus:border-blue-900" />
+            </div>
+          </div>
+          <div>
+            <label for="gate-reg-profile" class="block text-xs font-extrabold text-blue-950 mb-1">Perfil / Interés</label>
+            <select id="gate-reg-profile" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 text-sm font-bold bg-white focus:outline-none focus:border-blue-900">
+              <option value="Público general / Familia">Público general / Familia</option>
+              <option value="Brigadista / Empresa">Brigadista / Empresa</option>
+              <option value="Estudiante / Docente">Estudiante / Docente</option>
+              <option value="Capacitación / Certificación">Capacitación / Certificación</option>
+            </select>
+          </div>
+          <label class="flex items-start gap-2 text-xs text-slate-600 font-semibold pt-0.5">
+            <input id="gate-reg-consent" type="checkbox" required class="mt-0.5 rounded border-slate-300" />
+            <span>Acepto que Cnt Mexico registre mi avance y me envíe información sobre el Manual Integral 2026 y cursos.</span>
+          </label>
+          <button type="submit" class="duo-btn w-full py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-600 border-emerald-900 text-white font-black text-sm uppercase tracking-wide">
+            Registrarme y Comenzar →
+          </button>
+        </form>
+
+        <!-- Formulario de Inicio de Sesión -->
+        <form id="gate-login-form" class="hidden space-y-3.5">
+          <p class="text-xs text-slate-600 font-semibold bg-blue-50 border border-blue-200 p-3 rounded-xl">
+            Ingresa el <strong>correo electrónico</strong> o <strong>número de WhatsApp</strong> con el que te registraste para retomar tu sesión.
+          </p>
+          <div>
+            <label for="gate-login-identifier" class="block text-xs font-extrabold text-blue-950 mb-1">Correo o WhatsApp *</label>
+            <input id="gate-login-identifier" type="text" required placeholder="correo@ejemplo.com o 735 000 0000"
+              class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 text-sm font-bold focus:outline-none focus:border-blue-900" />
+          </div>
+          <div>
+            <label for="gate-login-name" class="block text-xs font-extrabold text-blue-950 mb-1">Tu nombre (si entras desde otro equipo)</label>
+            <input id="gate-login-name" type="text" placeholder="Ej. Ana López"
+              class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 text-sm font-bold focus:outline-none focus:border-blue-900" />
+          </div>
+          <div id="gate-login-error" class="hidden text-xs font-extrabold text-red-700 bg-red-50 border border-red-200 p-2.5 rounded-xl"></div>
+          <button type="submit" class="duo-btn w-full py-3.5 rounded-2xl bg-blue-900 hover:bg-blue-800 border-blue-950 text-white font-black text-sm uppercase tracking-wide">
+            Iniciar Sesión →
+          </button>
+        </form>
+
+        <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 font-semibold">
+          <span>Cnt Mexico • TAMP José Carlos Neri Torres</span>
+          <button id="gate-guest-btn" type="button" class="text-blue-900 font-extrabold underline">Entrar como invitado</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR DE LA APLICACIÓN PRINCIPAL -->
+  <div id="app-shell" class="hidden min-h-screen flex-col">
+
+    <!-- BARRA SUPERIOR FIJA -->
+    <header class="sticky top-0 z-30 bg-blue-950 text-white border-b-4 border-red-700 px-3 sm:px-6 py-2.5 shadow-md">
+      <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <img src="./logo-cnt.png" alt="Logo Cnt Mexico" onerror="this.style.display='none'" class="w-10 h-10 rounded-xl bg-white p-0.5 object-contain shrink-0" />
+          <div class="leading-tight">
+            <div class="font-black text-white text-sm sm:text-base tracking-tight">CNT MÉXICO</div>
+            <div id="header-user-sub" class="text-[11px] font-bold text-red-300 uppercase tracking-wider truncate max-w-[140px] sm:max-w-[220px]">Primeros Auxilios • 2026</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+          <button id="btn-install-pwa" type="button" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[11px] px-2.5 py-1.5 rounded-xl border border-emerald-400 transition">
+            📲 Instalar App
+          </button>
+          <button id="btn-open-register" type="button" class="bg-red-700 hover:bg-red-600 text-white font-black text-[11px] px-2.5 py-1.5 rounded-xl border border-red-500 transition">
+            📝 Registro
+          </button>
+
+          <div class="flex items-center gap-1 bg-blue-900 border border-blue-700 px-2 py-1 rounded-xl" title="Racha de días">
+            <span class="text-sm sm:text-base">🔥</span>
+            <span id="top-streak" class="font-extrabold text-amber-300 text-xs sm:text-sm">1</span>
+          </div>
+
+          <div class="flex items-center gap-1 bg-blue-900 border border-blue-700 px-2 py-1 rounded-xl" title="Puntos de Experiencia">
+            <span class="text-sm sm:text-base">⚡</span>
+            <span id="top-xp" class="font-extrabold text-emerald-300 text-xs sm:text-sm">0</span>
+          </div>
+
+          <div class="flex items-center gap-1 bg-red-900/80 border border-red-700 px-2 py-1 rounded-xl" title="Vidas disponibles">
+            <span class="text-sm sm:text-base">❤️</span>
+            <span id="top-hearts" class="font-extrabold text-white text-xs sm:text-sm">5</span>
+          </div>
+
+          <button id="btn-sound-toggle" type="button" class="p-2 rounded-xl bg-blue-900 hover:bg-blue-800 border border-blue-700 text-white font-bold text-xs sm:text-sm transition" title="Activar/Silenciar sonido">
+            🔊
           </button>
         </div>
       </div>
+    </header>
 
-      <div id="manual-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 pt-4 pb-28">
 
-      <!-- Deslinde de Responsabilidades -->
-      <div class="bg-white rounded-2xl border-2 border-red-700/30 p-4 sm:p-5 shadow-sm space-y-2">
-        <h3 class="text-sm font-black uppercase tracking-wider text-red-800">Deslinde de Responsabilidades y Alcance de la Capacitación</h3>
-        <p class="text-xs text-slate-700 leading-relaxed">
-          Este material, elaborado por <strong>Cnt Mexico</strong> bajo la responsabilidad técnica del <strong>TAMP José Carlos Neri Torres</strong>, tiene un carácter estrictamente <strong>educativo, preventivo e informativo</strong>. Apoya el aprendizaje de primeros auxilios y la activación del <strong>9-1-1</strong>, pero <strong>no sustituye la capacitación presencial práctica supervisada</strong> ni equivale a diagnóstico médico, prescripción farmacológica o atención prehospitalaria/hospitalaria avanzada. Quien aplique estas maniobras asume la responsabilidad de evaluar la seguridad del entorno (Regla del YO y 3 S), protegerse con bioseguridad y actuar dentro de su nivel de preparación.
-        </p>
-      </div>
-    </section>
+      <!-- PESTAÑA 1: RUTA DE APRENDIZAJE (100 NIVELES) -->
+      <section id="tab-learn" class="space-y-6">
+        <div class="bg-white rounded-2xl border-2 border-blue-900/15 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block text-xs font-black uppercase tracking-wider text-red-700 bg-red-50 border border-red-200 px-2.5 py-0.5 rounded-full mb-1">
+              Manual Integral del Participante • Edición Final 2026
+            </span>
+            <h2 class="text-lg sm:text-xl font-black text-blue-950">Ruta de Certificación: Primer Respondiente</h2>
+            <p class="text-xs sm:text-sm text-slate-600 font-semibold">Autor: TAMP José Carlos Neri Torres • Cnt Mexico • 100 Niveles • 7 Dinámicas</p>
+          </div>
+          <div class="sm:w-60">
+            <div class="flex justify-between text-xs font-extrabold text-blue-950 mb-1">
+              <span>Progreso Total</span>
+              <span id="global-progress-text">0 / 100</span>
+            </div>
+            <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="global-progress-bar" class="h-full bg-gradient-to-r from-emerald-600 to-green-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="mt-2 flex justify-between items-center">
+              <button id="btn-practice-dynamics" type="button" class="text-xs font-extrabold text-blue-900 hover:text-blue-700 underline">
+                🎯 7 Dinámicas
+              </button>
+              <button id="btn-jump-current" type="button" class="text-xs font-extrabold text-red-700 hover:text-red-800 underline">
+                Nivel actual ↓
+              </button>
+            </div>
+          </div>
+        </div>
 
-    <!-- PESTAÑA 4: PERFIL, INSIGNIAS Y DIPLOMA -->
-    <section id="tab-profile" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl border-2 border-blue-900/15 p-5 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
-          <div class="flex items-center gap-3.5">
-            <div class="w-16 h-16 rounded-2xl bg-blue-950 text-white flex items-center justify-center text-3xl font-black shadow">🩺</div>
-            <div>
-              <label for="player-name-input" class="block text-xs font-extrabold uppercase text-slate-400">Nombre del Primer Respondiente</label>
-              <input id="player-name-input" type="text" value="Primer Respondiente CNT" maxlength="42"
-                class="mt-0.5 font-black text-lg text-blue-950 bg-slate-50 border border-slate-300 rounded-xl px-3 py-1 focus:outline-none focus:border-blue-900" />
-              <div id="player-rank-badge" class="mt-1 inline-block text-xs font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-                Rango: Aspirante a Primer Respondiente
+        <!-- Tarjeta Promocional del Manual Digital / Impreso -->
+        <div class="bg-gradient-to-r from-blue-950 via-blue-900 to-red-800 text-white rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-black uppercase tracking-wider text-amber-300">Material Oficial Cnt Mexico</div>
+            <div class="text-sm sm:text-base font-black">Manual Integral: Primeros Auxilios para Todos (Ed. 2026)</div>
+            <div class="text-xs text-blue-100 font-semibold">Solicítalo en formato digital o impreso vía WhatsApp 735 346 1113</div>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button type="button" data-order-manual="Digital" class="duo-btn px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 border-emerald-900 text-white font-black text-xs">
+              💻 Pedir Digital
+            </button>
+            <button type="button" data-order-manual="Impreso" class="duo-btn px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border-slate-300 text-blue-950 font-black text-xs">
+              📘 Pedir Impreso
+            </button>
+          </div>
+        </div>
+
+        <div id="modules-container" class="space-y-10"></div>
+      </section>
+
+      <!-- PESTAÑA 2: 4 MINIJUEGOS ESPECIALES -->
+      <section id="tab-games" class="hidden space-y-5">
+        <div class="bg-gradient-to-r from-blue-950 via-blue-900 to-red-800 text-white rounded-2xl p-5 shadow-md border-b-4 border-red-900">
+          <span class="inline-block text-[11px] font-black uppercase tracking-wider bg-white/15 px-3 py-0.5 rounded-full mb-1">
+            Entrenamiento Táctico • Estilo Duolingo
+          </span>
+          <h2 class="text-xl sm:text-2xl font-black">4 Minijuegos Especiales de Primeros Auxilios</h2>
+          <p class="text-xs sm:text-sm text-blue-100 font-semibold mt-1">
+            Pon a prueba tus reflejos, toma de decisiones en escena, velocidad clínica y comunicación en emergencias.
+          </p>
+        </div>
+
+        <div id="minigames-hub" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl border-2 border-blue-900/15 p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-blue-900 text-white flex items-center justify-center text-3xl shrink-0 shadow">⚡</div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-lg font-black text-blue-950">Parejas Locas</h3>
+                  <span class="text-[10px] font-black uppercase bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">60 seg</span>
+                </div>
+                <p class="text-xs text-slate-600 font-semibold mt-1">
+                  Tablero cronometrado con reposición continua de pares clínicos, multiplicador de combo y récord de puntos.
+                </p>
+                <div class="mt-2 text-xs font-extrabold text-blue-900">
+                  🏆 Récord personal: <span id="record-match-madness">0</span> pts
+                </div>
               </div>
+            </div>
+            <button type="button" data-launch-minigame="match-madness" class="duo-btn w-full py-3 rounded-xl bg-blue-900 hover:bg-blue-800 border-blue-950 text-white font-black text-xs uppercase tracking-wider">
+              Jugar Parejas Locas
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl border-2 border-blue-900/15 p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-700 text-white flex items-center justify-center text-3xl shrink-0 shadow">🧭</div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-lg font-black text-blue-950">Aventuras en Escena</h3>
+                  <span class="text-[10px] font-black uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Exploración</span>
+                </div>
+                <p class="text-xs text-slate-600 font-semibold mt-1">
+                  Recorre paso a paso un escenario de accidente vial o emergencia en el hogar evaluando 3 S, 9-1-1, XABCDE y maniobras salvavidas.
+                </p>
+                <div class="mt-2 text-xs font-extrabold text-emerald-700">
+                  🗺️ Misiones Interactivas Disponibles
+                </div>
+              </div>
+            </div>
+            <button type="button" data-launch-minigame="adventures" class="duo-btn w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 border-emerald-900 text-white font-black text-xs uppercase tracking-wider">
+              Iniciar Aventura
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl border-2 border-blue-900/15 p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-red-700 text-white flex items-center justify-center text-3xl shrink-0 shadow">⏱️</div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-lg font-black text-blue-950">Desafío Contrarreloj</h3>
+                  <span class="text-[10px] font-black uppercase bg-red-100 text-red-800 px-2 py-0.5 rounded-full">45 seg + Bonus</span>
+                </div>
+                <p class="text-xs text-slate-600 font-semibold mt-1">
+                  Ronda relámpago de alta presión: responde rápido antes de que se agote la barra; cada acierto suma puntos y +3 segundos extra.
+                </p>
+                <div class="mt-2 text-xs font-extrabold text-red-700">
+                  🏆 Récord personal: <span id="record-ramp-up">0</span> pts
+                </div>
+              </div>
+            </div>
+            <button type="button" data-launch-minigame="ramp-up" class="duo-btn w-full py-3 rounded-xl bg-red-700 hover:bg-red-600 border-red-950 text-white font-black text-xs uppercase tracking-wider">
+              Iniciar Contrarreloj
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl border-2 border-blue-900/15 p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-indigo-900 text-white flex items-center justify-center text-3xl shrink-0 shadow">🎭</div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-lg font-black text-blue-950">Cuentos y Roleplay</h3>
+                  <span class="text-[10px] font-black uppercase bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full">Audio + Diálogo</span>
+                </div>
+                <p class="text-xs text-slate-600 font-semibold mt-1">
+                  Historias clínicas con diálogos entre el operador del 9-1-1, testigos y el Primer Respondiente con narración de voz.
+                </p>
+                <div class="mt-2 text-xs font-extrabold text-indigo-900">
+                  🎙️ Historias Clínicas Guiadas
+                </div>
+              </div>
+            </div>
+            <button type="button" data-launch-minigame="stories" class="duo-btn w-full py-3 rounded-xl bg-indigo-900 hover:bg-indigo-800 border-indigo-950 text-white font-black text-xs uppercase tracking-wider">
+              Entrar a Roleplay
+            </button>
+          </div>
+        </div>
+
+        <div id="minigame-arena" class="hidden bg-white rounded-3xl border-2 border-blue-900/20 p-4 sm:p-6 shadow-lg space-y-4"></div>
+      </section>
+
+      <!-- PESTAÑA 3: MANUAL RÁPIDO DE CONSULTA -->
+      <section id="tab-manual" class="hidden space-y-5">
+        <div class="bg-gradient-to-r from-red-800 to-blue-950 text-white rounded-2xl p-5 shadow-md space-y-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black">Manual Rápido de Referencia Clínica</h2>
+            <p class="text-xs sm:text-sm text-red-100 font-semibold mt-1">
+              Síntesis operativa basada en el Manual Integral del Participante: Primeros Auxilios para Todos (Edición Final 2026) – TAMP José Carlos Neri Torres.
+            </p>
+          </div>
+          <input id="manual-search" type="text" placeholder="Buscar protocolo (ej. XABCDE, RCP, CAMALEÓN, Torniquete, Regla de los 9)..."
+            class="w-full px-4 py-2.5 rounded-xl text-slate-800 text-sm font-bold placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-red-300" />
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" data-order-manual="Digital" class="duo-btn px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 border-emerald-900 text-white font-black text-xs">
+              💻 Adquirir Manual Digital
+            </button>
+            <button type="button" data-order-manual="Impreso" class="duo-btn px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border-slate-300 text-blue-950 font-black text-xs">
+              📘 Adquirir Manual Impreso
+            </button>
+          </div>
+        </div>
+
+        <div id="manual-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <!-- Deslinde de Responsabilidades -->
+        <div class="bg-white rounded-2xl border-2 border-red-700/30 p-4 sm:p-5 shadow-sm space-y-2">
+          <h3 class="text-sm font-black uppercase tracking-wider text-red-800">Deslinde de Responsabilidades y Alcance de la Capacitación</h3>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            Este material, elaborado por <strong>Cnt Mexico</strong> bajo la responsabilidad técnica del <strong>TAMP José Carlos Neri Torres</strong>, tiene un carácter estrictamente <strong>educativo, preventivo e informativo</strong>. Apoya el aprendizaje de primeros auxilios y la activación del <strong>9-1-1</strong>, pero <strong>no sustituye la capacitación presencial práctica supervisada</strong> ni equivale a diagnóstico médico, prescripción farmacológica o atención prehospitalaria/hospitalaria avanzada. Quien aplique estas maniobras asume la responsabilidad de evaluar la seguridad del entorno (Regla del YO y 3 S), protegerse con bioseguridad y actuar dentro de su nivel de preparación.
+          </p>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 4: PERFIL, INSIGNIAS Y DIPLOMA -->
+      <section id="tab-profile" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl border-2 border-blue-900/15 p-5 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-16 h-16 rounded-2xl bg-blue-950 text-white flex items-center justify-center text-3xl font-black shadow">🩺</div>
+              <div>
+                <label for="player-name-input" class="block text-xs font-extrabold uppercase text-slate-400">Nombre del Primer Respondiente</label>
+                <input id="player-name-input" type="text" value="Primer Respondiente CNT" maxlength="42"
+                  class="mt-0.5 font-black text-lg text-blue-950 bg-slate-50 border border-slate-300 rounded-xl px-3 py-1 focus:outline-none focus:border-blue-900" />
+                <div id="player-rank-badge" class="mt-1 inline-block text-xs font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                  Rango: Aspirante a Primer Respondiente
+                </div>
+                <div id="profile-contact-summary" class="mt-1 text-xs font-bold text-slate-500"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-refill-hearts" type="button" class="duo-btn bg-red-700 hover:bg-red-800 border-red-950 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl">
+                ❤️ Recargar Vidas Gratis
+              </button>
+              <button id="btn-switch-account" type="button" class="duo-btn bg-slate-200 hover:bg-slate-300 border-slate-400 text-blue-950 font-extrabold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl">
+                🔑 Cambiar / Cerrar Sesión
+              </button>
             </div>
           </div>
 
-          <button id="btn-refill-hearts" type="button" class="duo-btn bg-red-700 hover:bg-red-800 border-red-950 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl">
-            ❤️ Recargar Vidas Gratis
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
+              <div class="text-2xl font-black text-blue-950" id="stat-levels">0/100</div>
+              <div class="text-xs font-bold text-slate-500">Niveles Completados</div>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
+              <div class="text-2xl font-black text-amber-600" id="stat-xp">0</div>
+              <div class="text-xs font-bold text-slate-500">XP Totales</div>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
+              <div class="text-2xl font-black text-emerald-700" id="stat-accuracy">100%</div>
+              <div class="text-xs font-bold text-slate-500">Precisión Clínica</div>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
+              <div class="text-2xl font-black text-red-700" id="stat-streak">1 día</div>
+              <div class="text-xs font-bold text-slate-500">Racha Activa</div>
+            </div>
+          </div>
+
+          <!-- Solicitud del Manual desde Perfil -->
+          <div class="mt-4 p-4 rounded-2xl bg-blue-50 border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-black uppercase text-blue-900">Manual Integral del Participante (Edición 2026)</div>
+              <div class="text-xs text-slate-700 font-semibold">Recibe tu invitación y cotización directa por WhatsApp (735 346 1113) o correo (cnt.consul@gmail.com).</div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-order-manual="Digital" class="duo-btn px-3.5 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 border-blue-950 text-white font-black text-xs">
+                Solicitar Digital
+              </button>
+              <button type="button" data-order-manual="Impreso" class="duo-btn px-3.5 py-2 rounded-xl bg-red-700 hover:bg-red-800 border-red-950 text-white font-black text-xs">
+                Solicitar Impreso
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border-2 border-blue-900/15 p-5 shadow-sm">
+          <h3 class="text-lg font-black text-blue-950 mb-3">🏅 Insignias de Competencia por Módulo</h3>
+          <div id="badges-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+        </div>
+
+        <div id="diploma-printable" class="bg-white rounded-2xl border-4 border-double border-red-700 p-6 shadow-md text-center relative overflow-hidden">
+          <div class="text-xs font-black tracking-widest text-blue-950 uppercase">Cnt Mexico — Capacitación y Certificación en Atención Prehospitalaria</div>
+          <h3 class="text-2xl font-black text-red-700 mt-1">CNT MÉXICO</h3>
+          <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1">Constancia de Acreditación Académica</p>
+
+          <p class="text-sm text-slate-600 mt-4">Otorga el presente reconocimiento a:</p>
+          <div id="diploma-student-name" class="text-2xl sm:text-3xl font-black text-blue-950 my-2 border-b-2 border-slate-300 inline-block px-6 pb-1">
+            Primer Respondiente CNT
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-700 max-w-xl mx-auto mt-2 leading-relaxed">
+            Por haber completado satisfactoriamente los <strong>10 Módulos y 100 Niveles</strong> del programa interactivo basado en el
+            <em>Manual Integral del Participante: Primeros Auxilios para Todos (Edición Final 2026)</em>.
+          </p>
+
+          <div class="mt-4 flex flex-col sm:flex-row items-center justify-around gap-4 text-xs text-slate-600 pt-4 border-t border-slate-200">
+            <div>
+              <div class="font-black text-blue-950">TAMP José Carlos Neri Torres</div>
+              <div>Autor y Responsable Técnico • Cnt Mexico</div>
+            </div>
+            <div>
+              <div id="diploma-status" class="font-black text-amber-600">En curso (Completa los 100 niveles para liberar)</div>
+              <div id="diploma-date">Edición 2026</div>
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <button id="btn-print-diploma" type="button" class="duo-btn bg-blue-950 hover:bg-blue-900 border-slate-950 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl">
+              🖨️ Imprimir / Guardar Constancia PDF
+            </button>
+          </div>
+        </div>
+
+        <div class="text-center pt-2">
+          <button id="btn-reset-progress" type="button" class="text-xs font-bold text-slate-400 hover:text-red-700 underline">
+            Reiniciar todo el progreso de la cuenta
           </button>
         </div>
+      </section>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
-            <div class="text-2xl font-black text-blue-950" id="stat-levels">0/100</div>
-            <div class="text-xs font-bold text-slate-500">Niveles Completados</div>
-          </div>
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
-            <div class="text-2xl font-black text-amber-600" id="stat-xp">0</div>
-            <div class="text-xs font-bold text-slate-500">XP Totales</div>
-          </div>
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
-            <div class="text-2xl font-black text-emerald-700" id="stat-accuracy">100%</div>
-            <div class="text-xs font-bold text-slate-500">Precisión Clínica</div>
-          </div>
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
-            <div class="text-2xl font-black text-red-700" id="stat-streak">1 día</div>
-            <div class="text-xs font-bold text-slate-500">Racha Activa</div>
-          </div>
-        </div>
+    </main>
 
-        <!-- Solicitud del Manual desde Perfil -->
-        <div class="mt-4 p-4 rounded-2xl bg-blue-50 border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="text-xs font-black uppercase text-blue-900">Manual Integral del Participante (Edición 2026)</div>
-            <div class="text-xs text-slate-700 font-semibold">Recibe tu invitación y cotización directa por WhatsApp (735 346 1113) o correo (cnt.consul@gmail.com).</div>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-order-manual="Digital" class="duo-btn px-3.5 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 border-blue-950 text-white font-black text-xs">
-              Solicitar Digital
-            </button>
-            <button type="button" data-order-manual="Impreso" class="duo-btn px-3.5 py-2 rounded-xl bg-red-700 hover:bg-red-800 border-red-950 text-white font-black text-xs">
-              Solicitar Impreso
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-2xl border-2 border-blue-900/15 p-5 shadow-sm">
-        <h3 class="text-lg font-black text-blue-950 mb-3">🏅 Insignias de Competencia por Módulo</h3>
-        <div id="badges-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
-      </div>
-
-      <div id="diploma-printable" class="bg-white rounded-2xl border-4 border-double border-red-700 p-6 shadow-md text-center relative overflow-hidden">
-        <div class="text-xs font-black tracking-widest text-blue-950 uppercase">Cnt Mexico — Capacitación y Certificación en Atención Prehospitalaria</div>
-        <h3 class="text-2xl font-black text-red-700 mt-1">CNT MÉXICO</h3>
-        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1">Constancia de Acreditación Académica</p>
-
-        <p class="text-sm text-slate-600 mt-4">Otorga el presente reconocimiento a:</p>
-        <div id="diploma-student-name" class="text-2xl sm:text-3xl font-black text-blue-950 my-2 border-b-2 border-slate-300 inline-block px-6 pb-1">
-          Primer Respondiente CNT
-        </div>
-
-        <p class="text-xs sm:text-sm text-slate-700 max-w-xl mx-auto mt-2 leading-relaxed">
-          Por haber completado satisfactoriamente los <strong>10 Módulos y 100 Niveles</strong> del programa interactivo basado en el
-          <em>Manual Integral del Participante: Primeros Auxilios para Todos (Edición Final 2026)</em>.
-        </p>
-
-        <div class="mt-4 flex flex-col sm:flex-row items-center justify-around gap-4 text-xs text-slate-600 pt-4 border-t border-slate-200">
-          <div>
-            <div class="font-black text-blue-950">TAMP José Carlos Neri Torres</div>
-            <div>Autor y Responsable Técnico • Cnt Mexico</div>
-          </div>
-          <div>
-            <div id="diploma-status" class="font-black text-amber-600">En curso (Completa los 100 niveles para liberar)</div>
-            <div id="diploma-date">Edición 2026</div>
-          </div>
-        </div>
-
-        <div class="mt-5">
-          <button id="btn-print-diploma" type="button" class="duo-btn bg-blue-950 hover:bg-blue-900 border-slate-950 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl">
-            🖨️ Imprimir / Guardar Constancia PDF
-          </button>
-        </div>
-      </div>
-
-      <div class="text-center pt-2">
-        <button id="btn-reset-progress" type="button" class="text-xs font-bold text-slate-400 hover:text-red-700 underline">
-          Reiniciar todo el progreso de la cuenta
+    <!-- NAVEGACIÓN INFERIOR FIJA -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 bg-white border-t-2 border-slate-200 px-2 py-2 shadow-lg">
+      <div class="max-w-xl mx-auto grid grid-cols-4 gap-1.5 sm:gap-2">
+        <button type="button" data-tab="learn" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl bg-blue-950 text-white font-black text-[11px] sm:text-xs border border-blue-900">
+          <span class="text-base sm:text-lg">🗺️</span>
+          <span>Aprender</span>
+        </button>
+        <button type="button" data-tab="games" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-600 hover:bg-slate-100 font-extrabold text-[11px] sm:text-xs">
+          <span class="text-base sm:text-lg">🎮</span>
+          <span>Minijuegos</span>
+        </button>
+        <button type="button" data-tab="manual" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-600 hover:bg-slate-100 font-extrabold text-[11px] sm:text-xs">
+          <span class="text-base sm:text-lg">📖</span>
+          <span>Manual 2026</span>
+        </button>
+        <button type="button" data-tab="profile" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-600 hover:bg-slate-100 font-extrabold text-[11px] sm:text-xs">
+          <span class="text-base sm:text-lg">🏆</span>
+          <span>Perfil</span>
         </button>
       </div>
-    </section>
+    </nav>
+  </div>
 
-  </main>
-
-  <!-- NAVEGACIÓN INFERIOR FIJA -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white border-t-2 border-slate-200 px-2 py-2 shadow-lg">
-    <div class="max-w-xl mx-auto grid grid-cols-4 gap-1.5 sm:gap-2">
-      <button type="button" data-tab="learn" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl bg-blue-950 text-white font-black text-[11px] sm:text-xs border border-blue-900">
-        <span class="text-base sm:text-lg">🗺️</span>
-        <span>Aprender</span>
-      </button>
-      <button type="button" data-tab="games" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-600 hover:bg-slate-100 font-extrabold text-[11px] sm:text-xs">
-        <span class="text-base sm:text-lg">🎮</span>
-        <span>Minijuegos</span>
-      </button>
-      <button type="button" data-tab="manual" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-600 hover:bg-slate-100 font-extrabold text-[11px] sm:text-xs">
-        <span class="text-base sm:text-lg">📖</span>
-        <span>Manual 2026</span>
-      </button>
-      <button type="button" data-tab="profile" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-600 hover:bg-slate-100 font-extrabold text-[11px] sm:text-xs">
-        <span class="text-base sm:text-lg">🏆</span>
-        <span>Perfil</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- MODAL DE REGISTRO DE USUARIO (PARA SEGUIMIENTO E INVITACIÓN AL MANUAL) -->
+  <!-- MODAL DE ACTUALIZACIÓN DE REGISTRO DENTRO DE LA APP -->
   <div id="register-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border-2 border-blue-900/20 p-5 sm:p-6 space-y-4 animate-pop">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
           <span class="text-[11px] font-black uppercase text-red-700">Cnt Mexico • Comunidad</span>
-          <h3 class="text-lg font-black text-blue-950">Registra tu Progreso y Manual</h3>
+          <h3 class="text-lg font-black text-blue-950">Actualizar Datos de Registro</h3>
         </div>
         <button id="btn-close-register" type="button" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-black">✕</button>
       </div>
@@ -564,13 +678,10 @@
     (function () {
       'use strict';
 
-      /* =====================================================================
-         CONFIGURACIÓN DE WEB APP (PWA), REGISTRO EN GOOGLE SHEETS Y MANUAL
-         ===================================================================== */
       const APPS_SCRIPT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzDRKrzxTMIYCuCWSJrwdigyjz12pYi55XjUEUEnram5XAIQHwJ1HyMtGMk9zG5ADsI/exec';
       const WHATSAPP_CNT_MEXICO = '527353461113';
 
-      const STORAGE_KEY = 'cnt_mexico_pa_2026_v6';
+      const STORAGE_KEY = 'cnt_mexico_pa_2026_v8';
       let memoryFallbackStorage = null;
       let deferredInstallPrompt = null;
 
@@ -594,8 +705,10 @@
       }
 
       const DEFAULT_STATE = {
+        sessionActive: false,
         playerName: 'Primer Respondiente CNT',
         userLead: null,
+        knownUsers: [],
         eventLog: [],
         xp: 0,
         hearts: 5,
@@ -611,9 +724,42 @@
       let appState = Object.assign({}, DEFAULT_STATE, safeGetStorage() || {});
       if (!Array.isArray(appState.completedLevels)) appState.completedLevels = [];
       if (!Array.isArray(appState.eventLog)) appState.eventLog = [];
+      if (!Array.isArray(appState.knownUsers)) appState.knownUsers = [];
 
       function saveState() {
         safeSetStorage(appState);
+      }
+
+      function normalizeDigits(val) {
+        return String(val || '').replace(/\D+/g, '');
+      }
+
+      function upsertKnownUser(lead) {
+        if (!lead) return;
+        const cleanLead = {
+          nombre: (lead.nombre || '').trim(),
+          whatsapp: (lead.whatsapp || '').trim(),
+          correo: (lead.correo || '').trim().toLowerCase(),
+          perfil: lead.perfil || 'Público general / Familia'
+        };
+        const idx = appState.knownUsers.findIndex(u =>
+          (cleanLead.correo && u.correo && u.correo === cleanLead.correo) ||
+          (normalizeDigits(cleanLead.whatsapp).length >= 7 && normalizeDigits(u.whatsapp) === normalizeDigits(cleanLead.whatsapp))
+        );
+        if (idx >= 0) {
+          appState.knownUsers[idx] = Object.assign({}, appState.knownUsers[idx], cleanLead);
+        } else {
+          appState.knownUsers.push(cleanLead);
+        }
+      }
+
+      function findKnownUser(identifier) {
+        const q = String(identifier || '').trim().toLowerCase();
+        const qDigits = normalizeDigits(q);
+        return appState.knownUsers.find(u =>
+          (u.correo && u.correo.toLowerCase() === q) ||
+          (qDigits.length >= 7 && normalizeDigits(u.whatsapp) === qDigits)
+        ) || null;
       }
 
       function sendToGoogleSheets(payload) {
@@ -648,7 +794,7 @@
           nombre: (appState.userLead && appState.userLead.nombre) || appState.playerName || 'Invitado',
           whatsapp: (appState.userLead && appState.userLead.whatsapp) || '',
           correo: (appState.userLead && appState.userLead.correo) || '',
-          perfil: (appState.userLead && appState.userLead.perfil) || 'Sin registrar',
+          perfil: (appState.userLead && appState.userLead.perfil) || 'Invitado',
           evento: eventName,
           nivel: currentLvl,
           niveles_completados: completedCount,
@@ -674,6 +820,38 @@
           `Me gustaría recibir información para adquirir el Manual Integral del Participante: Primeros Auxilios para Todos (Edición Final 2026) en formato ${fmt}.`
         );
         window.open(`https://wa.me/${WHATSAPP_CNT_MEXICO}?text=${msg}`, '_blank');
+      }
+
+      function syncAuthGateVisibility() {
+        const gate = document.getElementById('auth-gate');
+        const shell = document.getElementById('app-shell');
+        if (appState.sessionActive) {
+          gate.classList.add('hidden');
+          shell.classList.remove('hidden');
+          shell.classList.add('flex');
+        } else {
+          shell.classList.add('hidden');
+          shell.classList.remove('flex');
+          gate.classList.remove('hidden');
+          if (appState.userLead && appState.userLead.correo) {
+            document.getElementById('gate-login-identifier').value = appState.userLead.correo;
+          } else if (appState.userLead && appState.userLead.whatsapp) {
+            document.getElementById('gate-login-identifier').value = appState.userLead.whatsapp;
+          }
+        }
+      }
+
+      function switchAuthGateMode(mode) {
+        const isReg = mode === 'register';
+        document.getElementById('auth-tab-register').className = isReg
+          ? 'py-2.5 rounded-xl bg-blue-950 text-white font-black text-xs sm:text-sm transition'
+          : 'py-2.5 rounded-xl text-slate-600 hover:text-blue-950 font-black text-xs sm:text-sm transition';
+        document.getElementById('auth-tab-login').className = !isReg
+          ? 'py-2.5 rounded-xl bg-blue-950 text-white font-black text-xs sm:text-sm transition'
+          : 'py-2.5 rounded-xl text-slate-600 hover:text-blue-950 font-black text-xs sm:text-sm transition';
+        document.getElementById('gate-register-form').classList.toggle('hidden', !isReg);
+        document.getElementById('gate-login-form').classList.toggle('hidden', isReg);
+        document.getElementById('gate-login-error').classList.add('hidden');
       }
 
       /* =====================================================================
@@ -1121,6 +1299,12 @@
         document.getElementById('top-hearts').textContent = appState.hearts;
         document.getElementById('btn-sound-toggle').textContent = appState.soundEnabled ? '🔊' : '🔇';
 
+        const sub = document.getElementById('header-user-sub');
+        if (sub) {
+          const activeLabel = (appState.userLead && appState.userLead.nombre) || appState.playerName || 'Invitado';
+          sub.textContent = `${activeLabel} • 2026`;
+        }
+
         const completedCount = appState.completedLevels.length;
         document.getElementById('global-progress-text').textContent = `${completedCount} / 100`;
         document.getElementById('global-progress-bar').style.width = `${completedCount}%`;
@@ -1153,7 +1337,7 @@
           header.innerHTML = `
             <div>
               <div class="text-xs font-black uppercase tracking-wider text-white/80">Unidad ${mod.id} de 10 • ${completedInMod}/10 completados</div>
-              <h2 class="text-base sm:text-lg font-black leading-snug mt-0.5">${mod.title}</h2>
+              <h3 class="text-base sm:text-lg font-black leading-snug mt-0.5">${mod.title}</h3>
               <p class="text-xs text-white/90 font-semibold mt-0.5">${mod.subtitle}</p>
             </div>
             <div class="text-3xl sm:text-4xl bg-white/15 w-14 h-14 rounded-2xl flex items-center justify-center shrink-0">${mod.icon}</div>
@@ -1245,9 +1429,22 @@
         const nameInput = document.getElementById('player-name-input');
         const diplomaName = document.getElementById('diploma-student-name');
         const rankBadge = document.getElementById('player-rank-badge');
+        const contactSummary = document.getElementById('profile-contact-summary');
 
         if (nameInput && nameInput.value !== appState.playerName) nameInput.value = appState.playerName;
         if (diplomaName) diplomaName.textContent = appState.playerName || 'Primer Respondiente CNT';
+
+        if (contactSummary) {
+          if (appState.userLead && (appState.userLead.whatsapp || appState.userLead.correo)) {
+            const parts = [];
+            if (appState.userLead.whatsapp) parts.push(`WA: ${appState.userLead.whatsapp}`);
+            if (appState.userLead.correo) parts.push(appState.userLead.correo);
+            if (appState.userLead.perfil) parts.push(appState.userLead.perfil);
+            contactSummary.textContent = parts.join(' • ');
+          } else {
+            contactSummary.textContent = 'Sesión de invitado • Registra tus datos para guardar contacto';
+          }
+        }
 
         let rank = 'Aspirante a Primer Respondiente';
         if (completedCount >= 100) rank = 'Primer Respondiente Acreditado Cnt Mexico (100%)';
@@ -2290,6 +2487,83 @@
           });
         }
 
+        document.getElementById('auth-tab-register').addEventListener('click', () => switchAuthGateMode('register'));
+        document.getElementById('auth-tab-login').addEventListener('click', () => switchAuthGateMode('login'));
+
+        document.getElementById('gate-register-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nombre = document.getElementById('gate-reg-name').value.trim();
+          const whatsapp = document.getElementById('gate-reg-whatsapp').value.trim();
+          const correo = document.getElementById('gate-reg-email').value.trim();
+          const perfil = document.getElementById('gate-reg-profile').value;
+          if (!nombre || !whatsapp) return;
+
+          const lead = { nombre, whatsapp, correo, perfil };
+          appState.userLead = lead;
+          appState.playerName = nombre;
+          appState.sessionActive = true;
+          upsertKnownUser(lead);
+          saveState();
+          trackEvent('Registro');
+          updateTopBar();
+          renderPath();
+          renderProfile();
+          syncAuthGateVisibility();
+          showToast(`✅ ¡Bienvenido, ${nombre}!`);
+        });
+
+        document.getElementById('gate-login-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const identifier = document.getElementById('gate-login-identifier').value.trim();
+          const typedName = document.getElementById('gate-login-name').value.trim();
+          const errBox = document.getElementById('gate-login-error');
+
+          if (!identifier) {
+            errBox.textContent = 'Escribe tu correo electrónico o número de WhatsApp.';
+            errBox.classList.remove('hidden');
+            return;
+          }
+
+          const matched = findKnownUser(identifier);
+          const isEmail = identifier.includes('@');
+          const resolvedLead = matched || {
+            nombre: typedName || (appState.userLead && appState.userLead.nombre) || 'Primer Respondiente CNT',
+            whatsapp: isEmail ? ((appState.userLead && appState.userLead.whatsapp) || '') : identifier,
+            correo: isEmail ? identifier.toLowerCase() : ((appState.userLead && appState.userLead.correo) || ''),
+            perfil: (appState.userLead && appState.userLead.perfil) || 'Público general / Familia'
+          };
+
+          appState.userLead = resolvedLead;
+          appState.playerName = resolvedLead.nombre;
+          appState.sessionActive = true;
+          upsertKnownUser(resolvedLead);
+          saveState();
+          trackEvent('Inicio_Sesion');
+          updateTopBar();
+          renderPath();
+          renderProfile();
+          syncAuthGateVisibility();
+          showToast(`🔑 Sesión iniciada: ${resolvedLead.nombre}`);
+        });
+
+        document.getElementById('gate-guest-btn').addEventListener('click', () => {
+          appState.sessionActive = true;
+          if (!appState.playerName) appState.playerName = 'Invitado CNT';
+          saveState();
+          trackEvent('Acceso_Invitado');
+          updateTopBar();
+          renderPath();
+          renderProfile();
+          syncAuthGateVisibility();
+        });
+
+        document.getElementById('btn-switch-account').addEventListener('click', () => {
+          appState.sessionActive = false;
+          saveState();
+          switchAuthGateMode('login');
+          syncAuthGateVisibility();
+        });
+
         document.querySelectorAll('[data-order-manual]').forEach(btn => {
           btn.addEventListener('click', () => requestManual(btn.getAttribute('data-order-manual')));
         });
@@ -2316,10 +2590,13 @@
           const perfil = document.getElementById('reg-profile').value;
           if (!nombre || !whatsapp) return;
 
-          appState.userLead = { nombre, whatsapp, correo, perfil };
+          const lead = { nombre, whatsapp, correo, perfil };
+          appState.userLead = lead;
           appState.playerName = nombre;
+          upsertKnownUser(lead);
           saveState();
           trackEvent('Registro');
+          updateTopBar();
           renderProfile();
           document.getElementById('register-modal').classList.add('hidden');
           showToast('✅ ¡Registro guardado y enviado a Cnt Mexico!');
@@ -2363,7 +2640,9 @@
 
         document.getElementById('player-name-input').addEventListener('input', (e) => {
           appState.playerName = e.target.value.trim() || 'Primer Respondiente CNT';
+          if (appState.userLead) appState.userLead.nombre = appState.playerName;
           saveState();
+          updateTopBar();
           document.getElementById('diploma-student-name').textContent = appState.playerName;
         });
 
@@ -2388,7 +2667,7 @@
             }, 4000);
             return;
           }
-          appState = Object.assign({}, DEFAULT_STATE, { completedLevels: [], eventLog: [] });
+          appState = Object.assign({}, DEFAULT_STATE, { completedLevels: [], eventLog: [], knownUsers: appState.knownUsers });
           saveState();
           updateTopBar();
           renderPath();
@@ -2411,6 +2690,7 @@
         renderPath();
         renderManual();
         renderProfile();
+        syncAuthGateVisibility();
       }
 
       if (document.readyState === 'loading') {
