@@ -3,592 +3,2393 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CNT Primeros Auxilios - Aprende Salvando Vidas</title>
+  <meta name="theme-color" content="#1E3A8A" />
+  <title>CNT MÉXICO - Academia de Primeros Auxilios (100 Niveles)</title>
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --primary: #e53935;
-      --primary-dark: #b71c1c;
-      --secondary: #1e88e5;
-      --success: #43a047;
-      --warning: #fdd835;
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #212121;
-      --muted: #616161;
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
-    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-      position: sticky;
-      top: 0;
-      z-index: 100;
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #f4f7f9;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
     }
-    header h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.5px; }
-    .stats-bar { display: flex; gap: 14px; font-weight: bold; font-size: 0.95rem; }
-    .stat-pill { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; }
 
-    .container { max-width: 720px; margin: 20px auto; padding: 0 16px 60px; }
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
-      margin-bottom: 20px;
+    .duo-btn {
+      transition: all 0.1s ease;
+      border-bottom-width: 4px;
+      user-select: none;
     }
-    h2 { margin-top: 0; color: var(--primary-dark); }
-    label { display: block; font-weight: 600; margin: 12px 0 6px; font-size: 0.92rem; }
-    input, select {
-      width: 100%;
-      padding: 12px;
-      border: 2px solid #e0e0e0;
-      border-radius: 10px;
-      font-size: 1rem;
-      outline: none;
-      transition: border-color 0.2s;
+    .duo-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      border-bottom-width: 1px;
     }
-    input:focus, select:focus { border-color: var(--primary); }
-    .btn {
-      display: inline-block;
-      width: 100%;
-      padding: 14px;
-      margin-top: 16px;
-      border: none;
-      border-radius: 12px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 4px 0 var(--primary-dark);
-      transition: transform 0.1s;
+    .duo-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
-    .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--primary-dark); }
-    .btn-secondary { background: var(--secondary); box-shadow: 0 4px 0 #1565c0; }
-    .btn-success { background: var(--success); box-shadow: 0 4px 0 #2e7d32; }
 
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
-    .tab-btn {
-      flex: 1;
-      padding: 10px;
-      border: none;
-      border-radius: 10px;
-      background: #e0e0e0;
-      font-weight: bold;
-      cursor: pointer;
+    .node-btn {
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
     }
-    .tab-btn.active { background: var(--primary); color: #fff; }
+    .node-btn:hover:not(:disabled) {
+      transform: scale(1.06);
+    }
+    .node-btn:active:not(:disabled) {
+      transform: translateY(4px) scale(0.98);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+    }
 
-    .levels-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
-      gap: 10px;
-      max-height: 440px;
-      overflow-y: auto;
-      padding: 6px;
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      70% { transform: scale(1.22); opacity: 0; }
+      100% { transform: scale(1.22); opacity: 0; }
     }
-    .lvl-node {
-      aspect-ratio: 1;
-      border-radius: 50%;
-      border: none;
-      font-weight: bold;
-      font-size: 1rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #cfd8dc;
-      color: #546e7a;
-      box-shadow: 0 4px 0 #90a4ae;
+    .current-pulse::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      border: 4px solid #ef4444;
+      animation: pulseRing 1.8s infinite;
+      pointer-events: none;
     }
-    .lvl-node.unlocked { background: var(--primary); color: #fff; box-shadow: 0 4px 0 var(--primary-dark); }
-    .lvl-node.completed { background: var(--success); color: #fff; box-shadow: 0 4px 0 #2e7d32; }
 
-    .option-btn {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 14px;
-      margin: 10px 0;
-      border: 2px solid #e0e0e0;
-      border-radius: 12px;
-      background: #fff;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: all 0.15s;
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
     }
-    .option-btn:hover { border-color: var(--secondary); background: #f1f8ff; }
-    .option-btn.correct { border-color: var(--success); background: #e8f5e9; font-weight: bold; }
-    .option-btn.wrong { border-color: var(--primary); background: #ffebee; }
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
 
-    .avatars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .avatar-card {
-      border: 2px solid #e0e0e0;
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-      cursor: pointer;
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
     }
-    .avatar-card.selected { border-color: var(--primary); background: #ffebee; }
-    .avatar-icon { font-size: 2.2rem; display: block; margin-bottom: 6px; }
-    .hidden { display: none !important; }
-    #sync-badge {
-      font-size: 0.78rem;
-      text-align: center;
-      color: var(--muted);
-      margin-top: 8px;
+    .animate-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #diploma-printable, #diploma-printable * {
+        visibility: visible;
+      }
+      #diploma-printable {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 24px;
+        box-shadow: none !important;
+        border: 6px double #b91c1c !important;
+      }
     }
   </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 
-<header>
-  <h1>🚑 CNT Primeros Auxilios</h1>
-  <div class="stats-bar" id="header-stats">
-    <span class="stat-pill">❤️ <span id="stat-hearts">5</span></span>
-    <span class="stat-pill">⚡ <span id="stat-xp">0</span> XP</span>
-    <span class="stat-pill">💎 <span id="stat-gems">50</span></span>
-  </div>
-</header>
-
-<div class="container">
-
-  <!-- PANTALLA DE REGISTRO -->
-  <div id="register-screen" class="card">
-    <h2>Registro de Paramédico / Alumno</h2>
-    <p style="color: var(--muted); font-size: 0.92rem;">
-      Completa tus datos para guardar tu avance en los 100 niveles y desbloquear tu perfil.
-    </p>
-
-    <form id="register-form">
-      <label for="reg-nombre">Nombre completo *</label>
-      <input type="text" id="reg-nombre" placeholder="Ej. Carlos Neri" required />
-
-      <label for="reg-correo">Correo electrónico *</label>
-      <input type="email" id="reg-correo" placeholder="correo@ejemplo.com" required />
-
-      <label for="reg-telefono">WhatsApp / Teléfono *</label>
-      <input type="tel" id="reg-telefono" placeholder="Ej. 7351234567" required />
-
-      <label for="reg-perfil">Perfil actual</label>
-      <select id="reg-perfil">
-        <option value="Público General">Público General</option>
-        <option value="Primer Respondiente">Primer Respondiente / Brigadista</option>
-        <option value="Estudiante de Enfermería/Medicina">Estudiante de Salud</option>
-        <option value="TAMP / Paramédico">TAMP / Paramédico</option>
-      </select>
-
-      <button type="submit" class="btn" id="btn-register">Comenzar Entrenamiento</button>
-      <div id="sync-badge"></div>
-    </form>
-  </div>
-
-  <!-- PANTALLA PRINCIPAL DE JUEGO -->
-  <div id="app-screen" class="hidden">
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('map')">🗺️ 100 Niveles</button>
-      <button class="tab-btn" onclick="switchTab('profile')">🧑‍⚕️ Perfil y Tienda</button>
-    </div>
-
-    <!-- PESTAÑA MAPA -->
-    <div id="tab-map" class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h2 style="margin:0;">Ruta de Aprendizaje</h2>
-        <span id="player-greeting" style="font-weight:600; color:var(--secondary);"></span>
+  <!-- BARRA SUPERIOR FIJA -->
+  <header class="sticky top-0 z-30 bg-blue-950 text-white border-b-4 border-red-700 px-3 sm:px-6 py-2.5 shadow-md">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <img src="./logo-cnt.png" alt="Logo Cnt Mexico" onerror="this.style.display='none'" class="w-10 h-10 rounded-xl bg-white p-0.5 object-contain shrink-0" />
+        <div class="leading-tight">
+          <div class="font-black text-white text-sm sm:text-base tracking-tight">CNT MÉXICO</div>
+          <div class="text-[11px] font-bold text-red-300 uppercase tracking-wider">Primeros Auxilios • 2026</div>
+        </div>
       </div>
-      <div class="levels-grid" id="levels-grid"></div>
-    </div>
 
-    <!-- PESTAÑA LECCIÓN ACTIVA -->
-    <div id="tab-lesson" class="card hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span id="lesson-title" style="font-weight:bold; color:var(--primary);">Nivel 1</span>
-        <button onclick="closeLesson()" style="border:none; background:none; font-size:1.2rem; cursor:pointer;">✖</button>
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <button id="btn-install-pwa" type="button" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[11px] px-2.5 py-1.5 rounded-xl border border-emerald-400 transition">
+          📲 Instalar App
+        </button>
+        <button id="btn-open-register" type="button" class="bg-red-700 hover:bg-red-600 text-white font-black text-[11px] px-2.5 py-1.5 rounded-xl border border-red-500 transition">
+          📝 Registro
+        </button>
+
+        <div class="flex items-center gap-1 bg-blue-900 border border-blue-700 px-2 py-1 rounded-xl" title="Racha de días">
+          <span class="text-sm sm:text-base">🔥</span>
+          <span id="top-streak" class="font-extrabold text-amber-300 text-xs sm:text-sm">1</span>
+        </div>
+
+        <div class="flex items-center gap-1 bg-blue-900 border border-blue-700 px-2 py-1 rounded-xl" title="Puntos de Experiencia">
+          <span class="text-sm sm:text-base">⚡</span>
+          <span id="top-xp" class="font-extrabold text-emerald-300 text-xs sm:text-sm">0</span>
+        </div>
+
+        <div class="flex items-center gap-1 bg-red-900/80 border border-red-700 px-2 py-1 rounded-xl" title="Vidas disponibles">
+          <span class="text-sm sm:text-base">❤️</span>
+          <span id="top-hearts" class="font-extrabold text-white text-xs sm:text-sm">5</span>
+        </div>
+
+        <button id="btn-sound-toggle" type="button" class="p-2 rounded-xl bg-blue-900 hover:bg-blue-800 border border-blue-700 text-white font-bold text-xs sm:text-sm transition" title="Activar/Silenciar sonido">
+          🔊
+        </button>
       </div>
-      <h3 id="question-text" style="margin: 16px 0;"></h3>
-      <div id="options-container"></div>
-      <div id="feedback-box" class="hidden" style="margin-top:16px; padding:14px; border-radius:12px;"></div>
-      <button id="next-q-btn" class="btn btn-secondary hidden" onclick="nextQuestion()">Continuar</button>
     </div>
+  </header>
 
-    <!-- PESTAÑA PERFIL Y TIENDA -->
-    <div id="tab-profile" class="card hidden">
-      <h2>Perfil del Rescatista</h2>
-      <p><strong>Nombre:</strong> <span id="prof-nombre"></span></p>
-      <p><strong>Correo:</strong> <span id="prof-correo"></span></p>
-      <p><strong>Teléfono:</strong> <span id="prof-telefono"></span></p>
-      <p><strong>Nivel actual:</strong> <span id="prof-nivel">1</span> / 100</p>
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 pt-4 pb-28">
 
-      <h3 style="margin-top:20px;">Avatares (Tienda - 30 💎)</h3>
-      <div class="avatars-grid" id="avatars-grid"></div>
+    <!-- PESTAÑA 1: RUTA DE APRENDIZAJE (100 NIVELES) -->
+    <section id="tab-learn" class="space-y-6">
+      <div class="bg-white rounded-2xl border-2 border-blue-900/15 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-black uppercase tracking-wider text-red-700 bg-red-50 border border-red-200 px-2.5 py-0.5 rounded-full mb-1">
+            Manual Integral del Participante • Edición Final 2026
+          </span>
+          <h1 class="text-lg sm:text-xl font-black text-blue-950">Ruta de Certificación: Primer Respondiente</h1>
+          <p class="text-xs sm:text-sm text-slate-600 font-semibold">Autor: TAMP José Carlos Neri Torres • Cnt Mexico • 100 Niveles • 7 Dinámicas</p>
+        </div>
+        <div class="sm:w-60">
+          <div class="flex justify-between text-xs font-extrabold text-blue-950 mb-1">
+            <span>Progreso Total</span>
+            <span id="global-progress-text">0 / 100</span>
+          </div>
+          <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="global-progress-bar" class="h-full bg-gradient-to-r from-emerald-600 to-green-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div class="mt-2 flex justify-between items-center">
+            <button id="btn-practice-dynamics" type="button" class="text-xs font-extrabold text-blue-900 hover:text-blue-700 underline">
+              🎯 7 Dinámicas
+            </button>
+            <button id="btn-jump-current" type="button" class="text-xs font-extrabold text-red-700 hover:text-red-800 underline">
+              Nivel actual ↓
+            </button>
+          </div>
+        </div>
+      </div>
 
-      <button class="btn btn-success" onclick="buyHearts()">Recargar 5 ❤️ (20 💎)</button>
-      <button class="btn" style="background:#757575; box-shadow:0 4px 0 #424242;" onclick="resetAccount()">Cerrar sesión / Nuevo registro</button>
+      <!-- Tarjeta Promocional del Manual Digital / Impreso -->
+      <div class="bg-gradient-to-r from-blue-950 via-blue-900 to-red-800 text-white rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] font-black uppercase tracking-wider text-amber-300">Material Oficial Cnt Mexico</div>
+          <div class="text-sm sm:text-base font-black">Manual Integral: Primeros Auxilios para Todos (Ed. 2026)</div>
+          <div class="text-xs text-blue-100 font-semibold">Solicítalo en formato digital o impreso vía WhatsApp 735 346 1113</div>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button type="button" data-order-manual="Digital" class="duo-btn px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 border-emerald-900 text-white font-black text-xs">
+            💻 Pedir Digital
+          </button>
+          <button type="button" data-order-manual="Impreso" class="duo-btn px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border-slate-300 text-blue-950 font-black text-xs">
+            📘 Pedir Impreso
+          </button>
+        </div>
+      </div>
+
+      <div id="modules-container" class="space-y-10"></div>
+    </section>
+
+    <!-- PESTAÑA 2: 4 MINIJUEGOS ESPECIALES -->
+    <section id="tab-games" class="hidden space-y-5">
+      <div class="bg-gradient-to-r from-blue-950 via-blue-900 to-red-800 text-white rounded-2xl p-5 shadow-md border-b-4 border-red-900">
+        <span class="inline-block text-[11px] font-black uppercase tracking-wider bg-white/15 px-3 py-0.5 rounded-full mb-1">
+          Entrenamiento Táctico • Estilo Duolingo
+        </span>
+        <h2 class="text-xl sm:text-2xl font-black">4 Minijuegos Especiales de Primeros Auxilios</h2>
+        <p class="text-xs sm:text-sm text-blue-100 font-semibold mt-1">
+          Pon a prueba tus reflejos, toma de decisiones en escena, velocidad clínica y comunicación en emergencias.
+        </p>
+      </div>
+
+      <div id="minigames-hub" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl border-2 border-blue-900/15 p-5 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-14 h-14 rounded-2xl bg-blue-900 text-white flex items-center justify-center text-3xl shrink-0 shadow">⚡</div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-lg font-black text-blue-950">Parejas Locas</h3>
+                <span class="text-[10px] font-black uppercase bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">60 seg</span>
+              </div>
+              <p class="text-xs text-slate-600 font-semibold mt-1">
+                Tablero cronometrado con reposición continua de pares clínicos, multiplicador de combo y récord de puntos.
+              </p>
+              <div class="mt-2 text-xs font-extrabold text-blue-900">
+                🏆 Récord personal: <span id="record-match-madness">0</span> pts
+              </div>
+            </div>
+          </div>
+          <button type="button" data-launch-minigame="match-madness" class="duo-btn w-full py-3 rounded-xl bg-blue-900 hover:bg-blue-800 border-blue-950 text-white font-black text-xs uppercase tracking-wider">
+            Jugar Parejas Locas
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border-2 border-blue-900/15 p-5 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-700 text-white flex items-center justify-center text-3xl shrink-0 shadow">🧭</div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-lg font-black text-blue-950">Aventuras en Escena</h3>
+                <span class="text-[10px] font-black uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Exploración</span>
+              </div>
+              <p class="text-xs text-slate-600 font-semibold mt-1">
+                Recorre paso a paso un escenario de accidente vial o emergencia en el hogar evaluando 3 S, 9-1-1, XABCDE y maniobras salvavidas.
+              </p>
+              <div class="mt-2 text-xs font-extrabold text-emerald-700">
+                🗺️ Misiones Interactivas Disponibles
+              </div>
+            </div>
+          </div>
+          <button type="button" data-launch-minigame="adventures" class="duo-btn w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 border-emerald-900 text-white font-black text-xs uppercase tracking-wider">
+            Iniciar Aventura
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border-2 border-blue-900/15 p-5 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-14 h-14 rounded-2xl bg-red-700 text-white flex items-center justify-center text-3xl shrink-0 shadow">⏱️</div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-lg font-black text-blue-950">Desafío Contrarreloj</h3>
+                <span class="text-[10px] font-black uppercase bg-red-100 text-red-800 px-2 py-0.5 rounded-full">45 seg + Bonus</span>
+              </div>
+              <p class="text-xs text-slate-600 font-semibold mt-1">
+                Ronda relámpago de alta presión: responde rápido antes de que se agote la barra; cada acierto suma puntos y +3 segundos extra.
+              </p>
+              <div class="mt-2 text-xs font-extrabold text-red-700">
+                🏆 Récord personal: <span id="record-ramp-up">0</span> pts
+              </div>
+            </div>
+          </div>
+          <button type="button" data-launch-minigame="ramp-up" class="duo-btn w-full py-3 rounded-xl bg-red-700 hover:bg-red-600 border-red-950 text-white font-black text-xs uppercase tracking-wider">
+            Iniciar Contrarreloj
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border-2 border-blue-900/15 p-5 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-14 h-14 rounded-2xl bg-indigo-900 text-white flex items-center justify-center text-3xl shrink-0 shadow">🎭</div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-lg font-black text-blue-950">Cuentos y Roleplay</h3>
+                <span class="text-[10px] font-black uppercase bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full">Audio + Diálogo</span>
+              </div>
+              <p class="text-xs text-slate-600 font-semibold mt-1">
+                Historias clínicas con diálogos entre el operador del 9-1-1, testigos y el Primer Respondiente con narración de voz.
+              </p>
+              <div class="mt-2 text-xs font-extrabold text-indigo-900">
+                🎙️ Historias Clínicas Guiadas
+              </div>
+            </div>
+          </div>
+          <button type="button" data-launch-minigame="stories" class="duo-btn w-full py-3 rounded-xl bg-indigo-900 hover:bg-indigo-800 border-indigo-950 text-white font-black text-xs uppercase tracking-wider">
+            Entrar a Roleplay
+          </button>
+        </div>
+      </div>
+
+      <div id="minigame-arena" class="hidden bg-white rounded-3xl border-2 border-blue-900/20 p-4 sm:p-6 shadow-lg space-y-4"></div>
+    </section>
+
+    <!-- PESTAÑA 3: MANUAL RÁPIDO DE CONSULTA -->
+    <section id="tab-manual" class="hidden space-y-5">
+      <div class="bg-gradient-to-r from-red-800 to-blue-950 text-white rounded-2xl p-5 shadow-md space-y-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black">Manual Rápido de Referencia Clínica</h2>
+          <p class="text-xs sm:text-sm text-red-100 font-semibold mt-1">
+            Síntesis operativa basada en el Manual Integral del Participante: Primeros Auxilios para Todos (Edición Final 2026) – TAMP José Carlos Neri Torres.
+          </p>
+        </div>
+        <input id="manual-search" type="text" placeholder="Buscar protocolo (ej. XABCDE, RCP, CAMALEÓN, Torniquete, Regla de los 9)..."
+          class="w-full px-4 py-2.5 rounded-xl text-slate-800 text-sm font-bold placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-red-300" />
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="button" data-order-manual="Digital" class="duo-btn px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 border-emerald-900 text-white font-black text-xs">
+            💻 Adquirir Manual Digital
+          </button>
+          <button type="button" data-order-manual="Impreso" class="duo-btn px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border-slate-300 text-blue-950 font-black text-xs">
+            📘 Adquirir Manual Impreso
+          </button>
+        </div>
+      </div>
+
+      <div id="manual-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Deslinde de Responsabilidades -->
+      <div class="bg-white rounded-2xl border-2 border-red-700/30 p-4 sm:p-5 shadow-sm space-y-2">
+        <h3 class="text-sm font-black uppercase tracking-wider text-red-800">Deslinde de Responsabilidades y Alcance de la Capacitación</h3>
+        <p class="text-xs text-slate-700 leading-relaxed">
+          Este material, elaborado por <strong>Cnt Mexico</strong> bajo la responsabilidad técnica del <strong>TAMP José Carlos Neri Torres</strong>, tiene un carácter estrictamente <strong>educativo, preventivo e informativo</strong>. Apoya el aprendizaje de primeros auxilios y la activación del <strong>9-1-1</strong>, pero <strong>no sustituye la capacitación presencial práctica supervisada</strong> ni equivale a diagnóstico médico, prescripción farmacológica o atención prehospitalaria/hospitalaria avanzada. Quien aplique estas maniobras asume la responsabilidad de evaluar la seguridad del entorno (Regla del YO y 3 S), protegerse con bioseguridad y actuar dentro de su nivel de preparación.
+        </p>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 4: PERFIL, INSIGNIAS Y DIPLOMA -->
+    <section id="tab-profile" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border-2 border-blue-900/15 p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-16 h-16 rounded-2xl bg-blue-950 text-white flex items-center justify-center text-3xl font-black shadow">🩺</div>
+            <div>
+              <label for="player-name-input" class="block text-xs font-extrabold uppercase text-slate-400">Nombre del Primer Respondiente</label>
+              <input id="player-name-input" type="text" value="Primer Respondiente CNT" maxlength="42"
+                class="mt-0.5 font-black text-lg text-blue-950 bg-slate-50 border border-slate-300 rounded-xl px-3 py-1 focus:outline-none focus:border-blue-900" />
+              <div id="player-rank-badge" class="mt-1 inline-block text-xs font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                Rango: Aspirante a Primer Respondiente
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-refill-hearts" type="button" class="duo-btn bg-red-700 hover:bg-red-800 border-red-950 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl">
+            ❤️ Recargar Vidas Gratis
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
+            <div class="text-2xl font-black text-blue-950" id="stat-levels">0/100</div>
+            <div class="text-xs font-bold text-slate-500">Niveles Completados</div>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
+            <div class="text-2xl font-black text-amber-600" id="stat-xp">0</div>
+            <div class="text-xs font-bold text-slate-500">XP Totales</div>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
+            <div class="text-2xl font-black text-emerald-700" id="stat-accuracy">100%</div>
+            <div class="text-xs font-bold text-slate-500">Precisión Clínica</div>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
+            <div class="text-2xl font-black text-red-700" id="stat-streak">1 día</div>
+            <div class="text-xs font-bold text-slate-500">Racha Activa</div>
+          </div>
+        </div>
+
+        <!-- Solicitud del Manual desde Perfil -->
+        <div class="mt-4 p-4 rounded-2xl bg-blue-50 border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-black uppercase text-blue-900">Manual Integral del Participante (Edición 2026)</div>
+            <div class="text-xs text-slate-700 font-semibold">Recibe tu invitación y cotización directa por WhatsApp (735 346 1113) o correo (cnt.consul@gmail.com).</div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-order-manual="Digital" class="duo-btn px-3.5 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 border-blue-950 text-white font-black text-xs">
+              Solicitar Digital
+            </button>
+            <button type="button" data-order-manual="Impreso" class="duo-btn px-3.5 py-2 rounded-xl bg-red-700 hover:bg-red-800 border-red-950 text-white font-black text-xs">
+              Solicitar Impreso
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border-2 border-blue-900/15 p-5 shadow-sm">
+        <h3 class="text-lg font-black text-blue-950 mb-3">🏅 Insignias de Competencia por Módulo</h3>
+        <div id="badges-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+      </div>
+
+      <div id="diploma-printable" class="bg-white rounded-2xl border-4 border-double border-red-700 p-6 shadow-md text-center relative overflow-hidden">
+        <div class="text-xs font-black tracking-widest text-blue-950 uppercase">Cnt Mexico — Capacitación y Certificación en Atención Prehospitalaria</div>
+        <h3 class="text-2xl font-black text-red-700 mt-1">CNT MÉXICO</h3>
+        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1">Constancia de Acreditación Académica</p>
+
+        <p class="text-sm text-slate-600 mt-4">Otorga el presente reconocimiento a:</p>
+        <div id="diploma-student-name" class="text-2xl sm:text-3xl font-black text-blue-950 my-2 border-b-2 border-slate-300 inline-block px-6 pb-1">
+          Primer Respondiente CNT
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-700 max-w-xl mx-auto mt-2 leading-relaxed">
+          Por haber completado satisfactoriamente los <strong>10 Módulos y 100 Niveles</strong> del programa interactivo basado en el
+          <em>Manual Integral del Participante: Primeros Auxilios para Todos (Edición Final 2026)</em>.
+        </p>
+
+        <div class="mt-4 flex flex-col sm:flex-row items-center justify-around gap-4 text-xs text-slate-600 pt-4 border-t border-slate-200">
+          <div>
+            <div class="font-black text-blue-950">TAMP José Carlos Neri Torres</div>
+            <div>Autor y Responsable Técnico • Cnt Mexico</div>
+          </div>
+          <div>
+            <div id="diploma-status" class="font-black text-amber-600">En curso (Completa los 100 niveles para liberar)</div>
+            <div id="diploma-date">Edición 2026</div>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <button id="btn-print-diploma" type="button" class="duo-btn bg-blue-950 hover:bg-blue-900 border-slate-950 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl">
+            🖨️ Imprimir / Guardar Constancia PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="text-center pt-2">
+        <button id="btn-reset-progress" type="button" class="text-xs font-bold text-slate-400 hover:text-red-700 underline">
+          Reiniciar todo el progreso de la cuenta
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- NAVEGACIÓN INFERIOR FIJA -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white border-t-2 border-slate-200 px-2 py-2 shadow-lg">
+    <div class="max-w-xl mx-auto grid grid-cols-4 gap-1.5 sm:gap-2">
+      <button type="button" data-tab="learn" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl bg-blue-950 text-white font-black text-[11px] sm:text-xs border border-blue-900">
+        <span class="text-base sm:text-lg">🗺️</span>
+        <span>Aprender</span>
+      </button>
+      <button type="button" data-tab="games" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-600 hover:bg-slate-100 font-extrabold text-[11px] sm:text-xs">
+        <span class="text-base sm:text-lg">🎮</span>
+        <span>Minijuegos</span>
+      </button>
+      <button type="button" data-tab="manual" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-600 hover:bg-slate-100 font-extrabold text-[11px] sm:text-xs">
+        <span class="text-base sm:text-lg">📖</span>
+        <span>Manual 2026</span>
+      </button>
+      <button type="button" data-tab="profile" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-600 hover:bg-slate-100 font-extrabold text-[11px] sm:text-xs">
+        <span class="text-base sm:text-lg">🏆</span>
+        <span>Perfil</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL DE REGISTRO DE USUARIO (PARA SEGUIMIENTO E INVITACIÓN AL MANUAL) -->
+  <div id="register-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border-2 border-blue-900/20 p-5 sm:p-6 space-y-4 animate-pop">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-[11px] font-black uppercase text-red-700">Cnt Mexico • Comunidad</span>
+          <h3 class="text-lg font-black text-blue-950">Registra tu Progreso y Manual</h3>
+        </div>
+        <button id="btn-close-register" type="button" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-black">✕</button>
+      </div>
+
+      <form id="user-register-form" class="space-y-3">
+        <div>
+          <label for="reg-name" class="block text-xs font-extrabold text-blue-950 mb-1">Nombre completo</label>
+          <input id="reg-name" type="text" required placeholder="Ej. Luis Martínez"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-blue-900" />
+        </div>
+        <div>
+          <label for="reg-whatsapp" class="block text-xs font-extrabold text-blue-950 mb-1">WhatsApp (10 dígitos)</label>
+          <input id="reg-whatsapp" type="tel" required placeholder="Ej. 735 000 0000"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-blue-900" />
+        </div>
+        <div>
+          <label for="reg-email" class="block text-xs font-extrabold text-blue-950 mb-1">Correo electrónico</label>
+          <input id="reg-email" type="email" placeholder="correo@ejemplo.com"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-blue-900" />
+        </div>
+        <div>
+          <label for="reg-profile" class="block text-xs font-extrabold text-blue-950 mb-1">Perfil / Interés</label>
+          <select id="reg-profile" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white focus:outline-none focus:border-blue-900">
+            <option value="Público general / Familia">Público general / Familia</option>
+            <option value="Brigadista / Empresa">Brigadista / Empresa</option>
+            <option value="Estudiante / Docente">Estudiante / Docente</option>
+            <option value="Capacitación / Certificación">Capacitación / Certificación</option>
+          </select>
+        </div>
+        <label class="flex items-start gap-2 text-xs text-slate-600 font-semibold pt-1">
+          <input id="reg-consent" type="checkbox" required class="mt-0.5 rounded border-slate-300" />
+          <span>Acepto que Cnt Mexico registre mi avance y me envíe información sobre el Manual Integral 2026 y cursos.</span>
+        </label>
+        <button type="submit" class="duo-btn w-full py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-600 border-emerald-900 text-white font-black text-sm uppercase">
+          Guardar Registro
+        </button>
+      </form>
     </div>
   </div>
 
-</div>
+  <!-- MODAL SELECTOR DE LAS 7 DINÁMICAS -->
+  <div id="dynamics-picker-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl border-2 border-blue-900/20 p-5 sm:p-6 space-y-4 animate-pop max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-[11px] font-black uppercase text-red-700">Entrenamiento Específico</span>
+          <h3 class="text-lg font-black text-blue-950">Las 7 Dinámicas de Lección</h3>
+        </div>
+        <button id="btn-close-dynamics-picker" type="button" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-black">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 font-semibold">
+        Estas 7 dinámicas aparecen mezcladas en los 100 niveles. También puedes elegir cualquiera para practicarla ahora mismo:
+      </p>
+      <div id="dynamics-list-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+    </div>
+  </div>
 
-<script>
-  // URL ACTUALIZADA DE GOOGLE APPS SCRIPT
-  const SHEETS_URL = "https://script.google.com/macros/s/AKfycbyHB3GSV7crMUlycx0hijLimBi0ByPEFOQ0R_f5bNDfl6yFF-YsvyBQVE16BQTHIwRM/exec";
+  <!-- MODAL DE LECCIÓN INTERACTIVA -->
+  <div id="lesson-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border-2 border-slate-200 flex flex-col max-h-[94vh] overflow-hidden animate-pop">
+      <div class="px-4 sm:px-6 pt-4 pb-3 border-b border-slate-100 flex items-center gap-3">
+        <button id="btn-close-lesson" type="button" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-black flex items-center justify-center text-lg">✕</button>
+        <div class="flex-1">
+          <div class="flex justify-between items-center text-xs font-extrabold text-blue-950 mb-1">
+            <span id="lesson-level-label">Nivel 1 • Módulo 1</span>
+            <span id="lesson-step-label">1 / 7</span>
+          </div>
+          <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+            <div id="lesson-progress-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 14%"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 bg-red-50 border border-red-200 px-2.5 py-1 rounded-xl">
+          <span>❤️</span>
+          <span id="lesson-hearts" class="font-black text-red-700 text-sm">5</span>
+        </div>
+      </div>
 
-  // BANCO DE PREGUNTAS BASE (Se rotan y escalan en los 100 niveles)
-  const QUESTION_BANK = [
-    {
-      q: "¿Cuál es el primer paso obligatorio antes de acercarte a una víctima en la vía pública?",
-      options: ["Evaluar la seguridad de la escena", "Iniciar compresiones torácicas", "Dar respiración de boca a boca", "Mover a la persona a la banqueta"],
-      answer: 0,
-      tip: "Primero yo, después yo y al último yo: nunca entres a una escena insegura."
-    },
-    {
-      q: "Según las guías AHA vigentes, ¿cuál es la frecuencia correcta de compresiones torácicas en RCP para adultos?",
-      options: ["60 a 80 por minuto", "100 a 120 por minuto", "140 a 160 por minuto", "80 a 90 por minuto"],
-      answer: 1,
-      tip: "Las compresiones deben ser de 100 a 120 por minuto, con profundidad de 5 a 6 cm."
-    },
-    {
-      q: "¿Qué debes hacer ante una hemorragia externa activa en una extremidad?",
-      options: ["Aplicar presión directa con gasas limpias", "Lavar con alcohol y dejar al aire", "Poner hielo directamente sobre la herida", "Aplicar café o pomada"],
-      answer: 0,
-      tip: "La presión directa firme sobre el punto de sangrado es la maniobra inicial de control."
-    },
-    {
-      q: "En la Regla de los 9 en adultos, ¿qué porcentaje de superficie corporal representa cada brazo completo?",
-      options: ["18%", "9%", "4.5%", "1%"],
-      answer: 1,
-      tip: "Cada extremidad superior completa equivale al 9% en el adulto (4.5% anterior y 4.5% posterior)."
-    },
-    {
-      q: "Si una persona consciente se atraganta y NO puede toser, hablar ni respirar, ¿qué maniobra aplicas?",
-      options: ["Darle agua a tragos pequeños", "Compresiones abdominales (Maniobra de Heimlich)", "Meter los dedos a la boca a ciegas", "Acostarla boca abajo"],
-      answer: 1,
-      tip: "Nunca realices barrido digital a ciegas ni des líquidos; aplica compresiones abdominales."
-    },
-    {
-      q: "¿Qué signo indica un probable estado de shock hipovolémico?",
-      options: ["Piel pálida, fría, sudorosa y pulso rápido", "Piel roja y caliente con pulso lento", "Pupilas puntiformes y fiebre alta", "Presión arterial muy elevada"],
-      answer: 0,
-      tip: "La hipoperfusión produce palidez, diaforesis fría, taquicardia y alteración del estado mental."
-    },
-    {
-      q: "Ante una quemadura térmica leve de primer o segundo grado superficial, ¿qué es lo correcto?",
-      options: ["Irrigar con agua limpia a temperatura ambiente por 10-20 min", "Aplicar pasta dental o mantequilla", "Reventar todas las ampollas", "Poner hielo directo"],
-      answer: 0,
-      tip: "El agua fresca detiene el proceso térmico; nunca apliques remedios caseros ni rompas flictenas."
-    },
-    {
-      q: "Al llamar al 911 para activar el Servicio Médico de Urgencias, ¿qué dato es prioritario?",
-      options: ["Ubicación exacta y referencias del incidente", "Tu historial académico", "El nombre completo de todos los testigos", "El color de ropa del operador"],
-      answer: 0,
-      tip: "La ubicación exacta permite despachar la ambulancia incluso si la llamada se corta."
-    }
-  ];
+      <div id="lesson-body" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4"></div>
 
-  const AVATARS = [
-    { id: "paramedic", icon: "🚑", name: "Paramédico", cost: 0 },
-    { id: "doctor", icon: "🩺", name: "Médico", cost: 30 },
-    { id: "fire", icon: "🚒", name: "Rescatista", cost: 30 },
-    { id: "nurse", icon: "💉", name: "Enfermería", cost: 30 },
-    { id: "helis", icon: "🚁", name: "Aero-Rescate", cost: 30 },
-    { id: "hero", icon: "🦸", name: "Primer Respondiente", cost: 30 }
-  ];
+      <div id="lesson-footer" class="p-4 sm:px-6 border-t-2 border-slate-200 bg-slate-50 transition-colors">
+        <div id="feedback-box" class="hidden mb-3"></div>
+        <button id="btn-lesson-action" type="button" disabled
+          class="duo-btn w-full py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-600 border-emerald-900 text-white font-black text-base tracking-wide uppercase">
+          Comprobar Respuesta
+        </button>
+      </div>
+    </div>
+  </div>
 
-  let state = JSON.parse(localStorage.getItem("cnt_pa_state")) || {
-    registered: false,
-    user: { nombre: "", correo: "", telefono: "", perfil: "" },
-    unlockedLevel: 1,
-    completedLevels: [],
-    xp: 0,
-    gems: 50,
-    hearts: 5,
-    avatar: "🚑",
-    ownedAvatars: ["paramedic"]
-  };
+  <!-- MODAL DE RESUMEN -->
+  <div id="summary-modal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="summary-card" class="bg-white w-full max-w-md rounded-3xl p-6 text-center shadow-2xl border-2 border-slate-200 animate-pop space-y-4"></div>
+  </div>
 
-  let currentLesson = { level: 1, questions: [], index: 0, score: 0 };
+  <!-- NOTIFICACIÓN FLOTANTE -->
+  <div id="toast-banner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-blue-950 text-white text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-2xl shadow-xl border border-blue-700"></div>
 
-  function saveState() {
-    localStorage.setItem("cnt_pa_state", JSON.stringify(state));
-    updateHeader();
-  }
+  <script>
+    (function () {
+      'use strict';
 
-  // FUNCIÓN DE ENVÍO A GOOGLE SHEETS
-  function sendToGoogleSheets(payload) {
-    const badge = document.getElementById("sync-badge");
-    if (badge) badge.textContent = "Sincronizando registro con Google Sheets...";
+      /* =====================================================================
+         CONFIGURACIÓN DE WEB APP (PWA), REGISTRO Y VENTAS DE MANUAL
+         ===================================================================== */
+      const APPS_SCRIPT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyHB3GSV7crMUlycx0hijLimBi0ByPEFOQ0R_f5bNDfl6yFF-YsvyBQVE16BQTHIwRM/exec';
+      const WHATSAPP_CNT_MEXICO = '527353461113';
 
-    return fetch(SHEETS_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8"
-      },
-      body: JSON.stringify(payload)
-    })
-    .then(() => {
-      if (badge) badge.textContent = "Registro enviado correctamente.";
-    })
-    .catch((err) => {
-      console.error("Error enviando a Sheets:", err);
-      if (badge) badge.textContent = "Guardado localmente (sin conexión a Sheets).";
-    });
-  }
+      const STORAGE_KEY = 'cnt_mexico_pa_2026_v5';
+      let memoryFallbackStorage = null;
+      let deferredInstallPrompt = null;
 
-  document.getElementById("register-form").addEventListener("submit", async function(e) {
-    e.preventDefault();
-    const btn = document.getElementById("btn-register");
-    btn.disabled = true;
-    btn.textContent = "Registrando...";
-
-    const nombre = document.getElementById("reg-nombre").value.trim();
-    const correo = document.getElementById("reg-correo").value.trim();
-    const telefono = document.getElementById("reg-telefono").value.trim();
-    const perfil = document.getElementById("reg-perfil").value;
-
-    state.user = { nombre, correo, telefono, perfil };
-    state.registered = true;
-    saveState();
-
-    await sendToGoogleSheets({
-      fecha: new Date().toLocaleString("es-MX"),
-      nombre: nombre,
-      correo: correo,
-      telefono: telefono,
-      perfil: perfil,
-      nivel: state.unlockedLevel,
-      xp: state.xp,
-      evento: "Nuevo Registro"
-    });
-
-    btn.disabled = false;
-    btn.textContent = "Comenzar Entrenamiento";
-    initApp();
-  });
-
-  function updateHeader() {
-    document.getElementById("stat-hearts").textContent = state.hearts;
-    document.getElementById("stat-xp").textContent = state.xp;
-    document.getElementById("stat-gems").textContent = state.gems;
-  }
-
-  function initApp() {
-    updateHeader();
-    if (!state.registered) {
-      document.getElementById("register-screen").classList.remove("hidden");
-      document.getElementById("app-screen").classList.add("hidden");
-      return;
-    }
-    document.getElementById("register-screen").classList.add("hidden");
-    document.getElementById("app-screen").classList.remove("hidden");
-    document.getElementById("player-greeting").textContent = `${state.avatar} ${state.user.nombre}`;
-    renderLevels();
-    renderProfile();
-  }
-
-  function switchTab(tab) {
-    document.querySelectorAll(".tab-btn").forEach((b, idx) => {
-      b.classList.toggle("active", (tab === "map" && idx === 0) || (tab === "profile" && idx === 1));
-    });
-    document.getElementById("tab-map").classList.toggle("hidden", tab !== "map");
-    document.getElementById("tab-profile").classList.toggle("hidden", tab !== "profile");
-    document.getElementById("tab-lesson").classList.add("hidden");
-  }
-
-  function renderLevels() {
-    const grid = document.getElementById("levels-grid");
-    grid.innerHTML = "";
-    for (let i = 1; i <= 100; i++) {
-      const btn = document.createElement("button");
-      btn.className = "lvl-node";
-      btn.textContent = i;
-      if (state.completedLevels.includes(i)) {
-        btn.classList.add("completed");
-      } else if (i <= state.unlockedLevel) {
-        btn.classList.add("unlocked");
+      function safeGetStorage() {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            const raw = window.localStorage.getItem(STORAGE_KEY);
+            return raw ? JSON.parse(raw) : null;
+          }
+        } catch (err) {}
+        return memoryFallbackStorage;
       }
-      btn.onclick = () => {
-        if (i > state.unlockedLevel) {
-          alert(`Completa primero el nivel ${state.unlockedLevel} para desbloquear el nivel ${i}.`);
-          return;
-        }
-        startLesson(i);
+
+      function safeSetStorage(data) {
+        memoryFallbackStorage = data;
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          }
+        } catch (err) {}
+      }
+
+      const DEFAULT_STATE = {
+        playerName: 'Primer Respondiente CNT',
+        userLead: null,
+        eventLog: [],
+        xp: 0,
+        hearts: 5,
+        streak: 1,
+        completedLevels: [],
+        totalAnswered: 0,
+        totalCorrect: 0,
+        soundEnabled: true,
+        bestMatchMadness: 0,
+        bestRampUp: 0
       };
-      grid.appendChild(btn);
-    }
-  }
 
-  function startLesson(level) {
-    if (state.hearts <= 0) {
-      alert("Te quedaste sin corazones ❤️. Recárgalos en la pestaña Perfil y Tienda.");
-      switchTab("profile");
-      return;
-    }
-    // Selecciona 3 preguntas rotadas según el nivel
-    const qSet = [];
-    for (let k = 0; k < 3; k++) {
-      qSet.push(QUESTION_BANK[(level + k) % QUESTION_BANK.length]);
-    }
-    currentLesson = { level, questions: qSet, index: 0, score: 0 };
+      let appState = Object.assign({}, DEFAULT_STATE, safeGetStorage() || {});
+      if (!Array.isArray(appState.completedLevels)) appState.completedLevels = [];
+      if (!Array.isArray(appState.eventLog)) appState.eventLog = [];
 
-    document.getElementById("tab-map").classList.add("hidden");
-    document.getElementById("tab-profile").classList.add("hidden");
-    document.getElementById("tab-lesson").classList.remove("hidden");
-    renderQuestion();
-  }
-
-  function renderQuestion() {
-    const qObj = currentLesson.questions[currentLesson.index];
-    document.getElementById("lesson-title").textContent = `Nivel ${currentLesson.level} • Pregunta ${currentLesson.index + 1}/3`;
-    document.getElementById("question-text").textContent = qObj.q;
-    document.getElementById("feedback-box").classList.add("hidden");
-    document.getElementById("next-q-btn").classList.add("hidden");
-
-    const container = document.getElementById("options-container");
-    container.innerHTML = "";
-    qObj.options.forEach((opt, idx) => {
-      const btn = document.createElement("button");
-      btn.className = "option-btn";
-      btn.textContent = opt;
-      btn.onclick = () => checkAnswer(idx, btn);
-      container.appendChild(btn);
-    });
-  }
-
-  function checkAnswer(selectedIdx, clickedBtn) {
-    const qObj = currentLesson.questions[currentLesson.index];
-    const buttons = document.querySelectorAll(".option-btn");
-    buttons.forEach(b => b.disabled = true);
-
-    const fb = document.getElementById("feedback-box");
-    fb.classList.remove("hidden");
-
-    if (selectedIdx === qObj.answer) {
-      clickedBtn.classList.add("correct");
-      currentLesson.score++;
-      fb.style.background = "#e8f5e9";
-      fb.style.color = "#1b5e20";
-      fb.innerHTML = `<strong>✅ ¡Correcto!</strong><br>${qObj.tip}`;
-    } else {
-      clickedBtn.classList.add("wrong");
-      buttons[qObj.answer].classList.add("correct");
-      state.hearts = Math.max(0, state.hearts - 1);
-      saveState();
-      fb.style.background = "#ffebee";
-      fb.style.color = "#b71c1c";
-      fb.innerHTML = `<strong>❌ Incorrecto</strong><br>${qObj.tip}`;
-    }
-
-    document.getElementById("next-q-btn").classList.remove("hidden");
-  }
-
-  function nextQuestion() {
-    if (state.hearts <= 0) {
-      alert("Perdiste tus corazones. Recarga en la tienda para continuar.");
-      switchTab("profile");
-      return;
-    }
-    currentLesson.index++;
-    if (currentLesson.index < currentLesson.questions.length) {
-      renderQuestion();
-    } else {
-      finishLesson();
-    }
-  }
-
-  function finishLesson() {
-    if (currentLesson.score >= 2) {
-      if (!state.completedLevels.includes(currentLesson.level)) {
-        state.completedLevels.push(currentLesson.level);
+      function saveState() {
+        safeSetStorage(appState);
       }
-      if (currentLesson.level === state.unlockedLevel && state.unlockedLevel < 100) {
-        state.unlockedLevel++;
-      }
-      state.xp += 20;
-      state.gems += 10;
-      saveState();
 
-      // Reportar avance de nivel a Google Sheets
-      sendToGoogleSheets({
-        fecha: new Date().toLocaleString("es-MX"),
-        nombre: state.user.nombre,
-        correo: state.user.correo,
-        telefono: state.user.telefono,
-        perfil: state.user.perfil,
-        nivel: state.unlockedLevel,
-        xp: state.xp,
-        evento: `Completó Nivel ${currentLesson.level}`
-      });
+      function trackEvent(eventName, extra = {}) {
+        const currentLvl = getCurrentUnlockedLevel();
+        const payload = {
+          fecha: new Date().toLocaleString('es-MX'),
+          nombre: (appState.userLead && appState.userLead.nombre) || appState.playerName || 'Invitado',
+          whatsapp: (appState.userLead && appState.userLead.whatsapp) || '',
+          correo: (appState.userLead && appState.userLead.correo) || '',
+          perfil: (appState.userLead && appState.userLead.perfil) || 'Sin registrar',
+          evento: eventName,
+          nivel: currentLvl,
+          xp: appState.xp,
+          ...extra
+        };
 
-      alert(`🎉 ¡Nivel ${currentLesson.level} completado! +20 XP y +10 💎`);
-    } else {
-      alert("Necesitas al menos 2 respuestas correctas para aprobar el nivel. ¡Inténtalo de nuevo!");
-    }
-    closeLesson();
-  }
-
-  function closeLesson() {
-    switchTab("map");
-    renderLevels();
-    renderProfile();
-  }
-
-  function renderProfile() {
-    document.getElementById("prof-nombre").textContent = state.user.nombre;
-    document.getElementById("prof-correo").textContent = state.user.correo;
-    document.getElementById("prof-telefono").textContent = state.user.telefono;
-    document.getElementById("prof-nivel").textContent = state.unlockedLevel;
-
-    const grid = document.getElementById("avatars-grid");
-    grid.innerHTML = "";
-    AVATARS.forEach(av => {
-      const owned = state.ownedAvatars.includes(av.id);
-      const card = document.createElement("div");
-      card.className = "avatar-card" + (state.avatar === av.icon ? " selected" : "");
-      card.innerHTML = `<span class="avatar-icon">${av.icon}</span><strong>${av.name}</strong><br><small>${owned ? "Equipar" : av.cost + " 💎"}</small>`;
-      card.onclick = () => {
-        if (owned) {
-          state.avatar = av.icon;
-        } else if (state.gems >= av.cost) {
-          state.gems -= av.cost;
-          state.ownedAvatars.push(av.id);
-          state.avatar = av.icon;
-        } else {
-          alert("No tienes suficientes gemas 💎.");
-          return;
+        appState.eventLog.push(payload);
+        if (appState.eventLog.length > 200) {
+          appState.eventLog = appState.eventLog.slice(-200);
         }
         saveState();
+
+        if (APPS_SCRIPT_ENDPOINT) {
+          fetch(APPS_SCRIPT_ENDPOINT, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+        }
+      }
+
+      function requestManual(formatType) {
+        const fmt = formatType === 'Impreso' ? 'Impreso' : 'Digital';
+        trackEvent(`Solicitud_Manual_${fmt}`, { formato_manual: fmt });
+        const nombre = (appState.userLead && appState.userLead.nombre) || appState.playerName || 'participante';
+        const lvl = getCurrentUnlockedLevel();
+        const msg = encodeURIComponent(
+          `Hola Cnt Mexico, soy ${nombre} (avance actual: Nivel ${lvl}/100 en la Web App). ` +
+          `Me gustaría recibir información para adquirir el Manual Integral del Participante: Primeros Auxilios para Todos (Edición Final 2026) en formato ${fmt}.`
+        );
+        window.open(`https://wa.me/${WHATSAPP_CNT_MEXICO}?text=${msg}`, '_blank');
+      }
+
+      /* =====================================================================
+         AUDIO Y SÍNTESIS DE VOZ
+         ===================================================================== */
+      let audioCtx = null;
+
+      function playTone(type) {
+        if (!appState.soundEnabled) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          if (type === 'correct') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.08);
+            osc.frequency.setValueAtTime(783.99, now + 0.16);
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+            osc.start(now);
+            osc.stop(now + 0.37);
+          } else if (type === 'wrong') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(210, now);
+            osc.frequency.linearRampToValueAtTime(140, now + 0.28);
+            gain.gain.setValueAtTime(0.16, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+            osc.start(now);
+            osc.stop(now + 0.33);
+          } else if (type === 'complete') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.1);
+            osc.frequency.setValueAtTime(783.99, now + 0.2);
+            osc.frequency.setValueAtTime(1046.5, now + 0.3);
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+            osc.start(now);
+            osc.stop(now + 0.62);
+          } else {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(460, now);
+            gain.gain.setValueAtTime(0.07, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+            osc.start(now);
+            osc.stop(now + 0.08);
+          }
+        } catch (e) {}
+      }
+
+      function speakSpanish(text, rate = 1.0) {
+        if (!appState.soundEnabled) return false;
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'es-MX';
+            utter.rate = rate;
+            utter.pitch = 1.0;
+            window.speechSynthesis.speak(utter);
+            return true;
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      /* =====================================================================
+         ILUSTRACIONES EDUCATIVAS SVG
+         ===================================================================== */
+      function getEducationalSVG(diagramKey) {
+        const diagrams = {
+          '3s': `
+            <svg viewBox="0 0 320 120" class="w-full max-w-xs mx-auto rounded-xl bg-white border border-slate-200 p-2">
+              <rect x="8" y="10" width="95" height="100" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+              <text x="55" y="34" text-anchor="middle" font-size="13" font-weight="900" fill="#7f1d1d">1. SEGURIDAD</text>
+              <text x="55" y="58" text-anchor="middle" font-size="22">🛡️</text>
+              <text x="55" y="80" text-anchor="middle" font-size="9.5" font-weight="800" fill="#7f1d1d">Regla del YO</text>
+              <text x="55" y="94" text-anchor="middle" font-size="8.5" fill="#7f1d1d">Primero yo, luego yo</text>
+
+              <rect x="112" y="10" width="95" height="100" rx="12" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/>
+              <text x="159" y="34" text-anchor="middle" font-size="13" font-weight="900" fill="#1e3a8a">2. ESCENA</text>
+              <text x="159" y="58" text-anchor="middle" font-size="22">🔍</text>
+              <text x="159" y="80" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">Cinemática</text>
+              <text x="159" y="94" text-anchor="middle" font-size="8.5" fill="#1e3a8a">¿Qué ocurrió?</text>
+
+              <rect x="216" y="10" width="96" height="100" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+              <text x="264" y="34" text-anchor="middle" font-size="13" font-weight="900" fill="#14532d">3. SITUACIÓN</text>
+              <text x="264" y="58" text-anchor="middle" font-size="22">🚑</text>
+              <text x="264" y="80" text-anchor="middle" font-size="9.5" font-weight="800" fill="#14532d">Activar 9-1-1</text>
+              <text x="264" y="94" text-anchor="middle" font-size="8.5" fill="#14532d">Víctimas y apoyo</text>
+            </svg>
+          `,
+          'xabcde': `
+            <svg viewBox="0 0 340 116" class="w-full max-w-sm mx-auto rounded-xl bg-white border border-slate-200 p-2">
+              <g text-anchor="middle">
+                <rect x="6" y="12" width="50" height="92" rx="10" fill="#b91c1c"/>
+                <text x="31" y="44" font-size="22" font-weight="900" fill="#fff">X</text>
+                <text x="31" y="65" font-size="8.5" font-weight="800" fill="#fee2e2">Hemorragia</text>
+                <text x="31" y="78" font-size="8.5" font-weight="800" fill="#fee2e2">Exanguin.</text>
+
+                <rect x="61" y="12" width="50" height="92" rx="10" fill="#1e3a8a"/>
+                <text x="86" y="44" font-size="22" font-weight="900" fill="#fff">A</text>
+                <text x="86" y="65" font-size="8.5" font-weight="800" fill="#dbeafe">Vía Aérea</text>
+                <text x="86" y="78" font-size="8.5" font-weight="800" fill="#dbeafe">+ Cervical</text>
+
+                <rect x="116" y="12" width="50" height="92" rx="10" fill="#0369a1"/>
+                <text x="141" y="44" font-size="22" font-weight="900" fill="#fff">B</text>
+                <text x="141" y="65" font-size="8.5" font-weight="800" fill="#e0f2fe">Ventilación</text>
+                <text x="141" y="78" font-size="8.5" font-weight="800" fill="#e0f2fe">12-20 rpm</text>
+
+                <rect x="171" y="12" width="50" height="92" rx="10" fill="#9f1239"/>
+                <text x="196" y="44" font-size="22" font-weight="900" fill="#fff">C</text>
+                <text x="196" y="65" font-size="8.5" font-weight="800" fill="#ffe4e6">Circulación</text>
+                <text x="196" y="78" font-size="8.5" font-weight="800" fill="#ffe4e6">y Shock</text>
+
+                <rect x="226" y="12" width="50" height="92" rx="10" fill="#4338ca"/>
+                <text x="251" y="44" font-size="22" font-weight="900" fill="#fff">D</text>
+                <text x="251" y="65" font-size="8.5" font-weight="800" fill="#e0e7ff">Déficit</text>
+                <text x="251" y="78" font-size="8.5" font-weight="800" fill="#e0e7ff">ADVI</text>
+
+                <rect x="281" y="12" width="53" height="92" rx="10" fill="#15803d"/>
+                <text x="307" y="44" font-size="22" font-weight="900" fill="#fff">E</text>
+                <text x="307" y="65" font-size="8.5" font-weight="800" fill="#dcfce7">Exposición</text>
+                <text x="307" y="78" font-size="8.5" font-weight="800" fill="#dcfce7">Hipotermia</text>
+              </g>
+            </svg>
+          `,
+          'bleeding': `
+            <svg viewBox="0 0 320 116" class="w-full max-w-xs mx-auto rounded-xl bg-white border border-slate-200 p-2">
+              <rect x="10" y="10" width="142" height="96" rx="12" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+              <text x="81" y="32" text-anchor="middle" font-size="11" font-weight="900" fill="#7f1d1d">1. PRESIÓN DIRECTA</text>
+              <text x="81" y="52" text-anchor="middle" font-size="9.5" fill="#7f1d1d">Gasa limpia + presión firme</text>
+              <text x="81" y="70" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b91c1c">NO retirar gasas empapadas</text>
+              <text x="81" y="88" text-anchor="middle" font-size="9" fill="#7f1d1d">Sumar otra gasa encima</text>
+
+              <rect x="168" y="10" width="142" height="96" rx="12" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+              <text x="239" y="32" text-anchor="middle" font-size="11" font-weight="900" fill="#1e3a8a">2. TORNIQUETE</text>
+              <text x="239" y="52" text-anchor="middle" font-size="9.5" fill="#1e3a8a">5 a 7 cm arriba de herida</text>
+              <text x="239" y="70" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b91c1c">Nunca sobre articulación</text>
+              <text x="239" y="88" text-anchor="middle" font-size="9" fill="#1e3a8a">Anotar hora exacta</text>
+            </svg>
+          `,
+          'cpr': `
+            <svg viewBox="0 0 330 116" class="w-full max-w-sm mx-auto rounded-xl bg-white border border-slate-200 p-2">
+              <rect x="8" y="10" width="100" height="96" rx="12" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+              <text x="58" y="32" text-anchor="middle" font-size="10.5" font-weight="900" fill="#1e3a8a">RITMO RCP</text>
+              <text x="58" y="58" text-anchor="middle" font-size="17" font-weight="900" fill="#1e3a8a">100 - 120</text>
+              <text x="58" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#1e3a8a">compresiones/min</text>
+              <text x="58" y="92" text-anchor="middle" font-size="9" fill="#1e3a8a">Relación 30 : 2</text>
+
+              <rect x="115" y="10" width="100" height="96" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+              <text x="165" y="32" text-anchor="middle" font-size="10.5" font-weight="900" fill="#14532d">PROFUNDIDAD</text>
+              <text x="165" y="58" text-anchor="middle" font-size="17" font-weight="900" fill="#15803d">5 - 6 cm</text>
+              <text x="165" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#14532d">Centro del pecho</text>
+              <text x="165" y="92" text-anchor="middle" font-size="9" fill="#14532d">Reexpansión total</text>
+
+              <rect x="222" y="10" width="100" height="96" rx="12" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+              <text x="272" y="32" text-anchor="middle" font-size="10.5" font-weight="900" fill="#7f1d1d">USO DEL DEA</text>
+              <text x="272" y="54" text-anchor="middle" font-size="11.5" font-weight="900" fill="#b91c1c">1. Encender</text>
+              <text x="272" y="72" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7f1d1d">2. Parches secos</text>
+              <text x="272" y="90" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b91c1c">3. ¡Todos fuera!</text>
+            </svg>
+          `,
+          'camaleon': `
+            <svg viewBox="0 0 330 116" class="w-full max-w-sm mx-auto rounded-xl bg-white border border-slate-200 p-2">
+              <rect x="6" y="10" width="76" height="96" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+              <text x="44" y="38" text-anchor="middle" font-size="18" font-weight="900" fill="#b91c1c">CA</text>
+              <text x="44" y="58" text-anchor="middle" font-size="9.5" font-weight="800" fill="#7f1d1d">CAra colgada</text>
+              <text x="44" y="75" text-anchor="middle" font-size="8.5" fill="#7f1d1d">Asimetría facial</text>
+
+              <rect x="87" y="10" width="76" height="96" rx="10" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+              <text x="125" y="38" text-anchor="middle" font-size="18" font-weight="900" fill="#1e3a8a">MA</text>
+              <text x="125" y="58" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">MAno pesada</text>
+              <text x="125" y="75" text-anchor="middle" font-size="8.5" fill="#1e3a8a">Debilidad brazo</text>
+
+              <rect x="168" y="10" width="76" height="96" rx="10" fill="#e0e7ff" stroke="#3730a3" stroke-width="2"/>
+              <text x="206" y="38" text-anchor="middle" font-size="18" font-weight="900" fill="#3730a3">LE</text>
+              <text x="206" y="58" text-anchor="middle" font-size="9.5" font-weight="800" fill="#312e81">LEngua trabada</text>
+              <text x="206" y="75" text-anchor="middle" font-size="8.5" fill="#312e81">Habla enredada</text>
+
+              <rect x="249" y="10" width="75" height="96" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+              <text x="286" y="38" text-anchor="middle" font-size="18" font-weight="900" fill="#15803d">ÓN</text>
+              <text x="286" y="58" text-anchor="middle" font-size="9.5" font-weight="800" fill="#14532d">AcciÓN 9-1-1</text>
+              <text x="286" y="75" text-anchor="middle" font-size="8.5" fill="#14532d">Hora exacta</text>
+            </svg>
+          `,
+          'burns': `
+            <svg viewBox="0 0 320 116" class="w-full max-w-xs mx-auto rounded-xl bg-white border border-slate-200 p-2">
+              <rect x="10" y="10" width="145" height="96" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+              <text x="82" y="32" text-anchor="middle" font-size="11" font-weight="900" fill="#14532d">QUEMADURAS: SÍ</text>
+              <text x="82" y="52" text-anchor="middle" font-size="9.5" fill="#14532d">Agua fresca corriente</text>
+              <text x="82" y="70" text-anchor="middle" font-size="9.5" fill="#14532d">10 a 20 minutos</text>
+              <text x="82" y="88" text-anchor="middle" font-size="9" font-weight="800" fill="#15803d">Retirar anillos/relojes</text>
+
+              <rect x="165" y="10" width="145" height="96" rx="12" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+              <text x="237" y="32" text-anchor="middle" font-size="11" font-weight="900" fill="#7f1d1d">PROHIBIDO</text>
+              <text x="237" y="52" text-anchor="middle" font-size="9.5" fill="#7f1d1d">NO hielo directo</text>
+              <text x="237" y="70" text-anchor="middle" font-size="9.5" fill="#7f1d1d">NO pasta dental/aceite</text>
+              <text x="237" y="88" text-anchor="middle" font-size="9" font-weight="800" fill="#b91c1c">NO reventar ampollas</text>
+            </svg>
+          `
+        };
+        return diagrams[diagramKey] || diagrams['xabcde'];
+      }
+
+      /* =====================================================================
+         10 MÓDULOS Y BANCO DE REACTIVOS (7 DINÁMICAS)
+         ===================================================================== */
+      const MODULES = [
+        { id: 1, title: 'Módulo 1: Fundamentos y Primeros 5 Minutos', subtitle: 'Niveles 1 - 10 • Rol del Primer Respondiente e Importancia Vital', color: 'from-blue-950 to-blue-800', border: 'border-blue-950', badgeBg: 'bg-blue-900', icon: '🚑', diagram: '3s' },
+        { id: 2, title: 'Módulo 2: Marco Legal, Bioseguridad y 9-1-1', subtitle: 'Niveles 11 - 20 • Consentimiento, Regla del Yo, 3 S y Llamada Efectiva', color: 'from-red-800 to-red-700', border: 'border-red-950', badgeBg: 'bg-red-700', icon: '🛡️', diagram: '3s' },
+        { id: 3, title: 'Módulo 3: Evaluación Primaria XABCDE y ADVI', subtitle: 'Niveles 21 - 30 • Control de Amenazas Inmediatas y Estado Neurológico', color: 'from-blue-900 to-indigo-900', border: 'border-blue-950', badgeBg: 'bg-blue-900', icon: '🩺', diagram: 'xabcde' },
+        { id: 4, title: 'Módulo 4: Evaluación Secundaria SAMPLE y Signos', subtitle: 'Niveles 31 - 40 • Entrevista Clínica, Signos Vitales y Revisión Céfalo-Caudal', color: 'from-emerald-800 to-teal-800', border: 'border-emerald-950', badgeBg: 'bg-emerald-700', icon: '📋', diagram: 'xabcde' },
+        { id: 5, title: 'Módulo 5: Control de Hemorragias y Estado de Shock', subtitle: 'Niveles 41 - 50 • Stop the Bleed, Torniquete, Empalados, Amputaciones y Shock', color: 'from-red-900 to-rose-800', border: 'border-red-950', badgeBg: 'bg-red-700', icon: '🩸', diagram: 'bleeding' },
+        { id: 6, title: 'Módulo 6: Soporte Vital Básico (AHA 2025), OVACE y DEA', subtitle: 'Niveles 51 - 60 • RCP Adulto/Niño/Lactante, Atragantamiento, Opioides y S.E.M.V.', color: 'from-emerald-800 to-green-700', border: 'border-emerald-950', badgeBg: 'bg-emerald-700', icon: '💓', diagram: 'cpr' },
+        { id: 7, title: 'Módulo 7: Emergencias Médicas Súbitas y Obstétricas', subtitle: 'Niveles 61 - 70 • Infarto, EVC CAMALEÓN, Convulsiones, Anafilaxia, Glucosa y Parto', color: 'from-indigo-950 to-blue-900', border: 'border-indigo-950', badgeBg: 'bg-indigo-900', icon: '🧠', diagram: 'camaleon' },
+        { id: 8, title: 'Módulo 8: Quemaduras, Trauma Óseo y TCE', subtitle: 'Niveles 71 - 80 • Regla de los 9 Adulto/Niño, Método RICE, Fracturas y Cráneo', color: 'from-red-800 to-amber-800', border: 'border-red-950', badgeBg: 'bg-red-700', icon: '🔥', diagram: 'burns' },
+        { id: 9, title: 'Módulo 9: Cuerpos Extraños, Tóxicos y Ambiente', subtitle: 'Niveles 81 - 90 • Ojos/Oídos, Intoxicaciones, Picaduras, Golpe de Calor e Hipotermia', color: 'from-teal-800 to-emerald-800', border: 'border-teal-950', badgeBg: 'bg-teal-700', icon: '🌡️', diagram: 'burns' },
+        { id: 10, title: 'Módulo 10: Movilización, Botiquín y Simulacros Finales', subtitle: 'Niveles 91 - 100 • Arrastres de Emergencia, STPS y Casos Integradores', color: 'from-blue-950 to-slate-900', border: 'border-slate-950', badgeBg: 'bg-blue-950', icon: '🎓', diagram: 'xabcde' }
+      ];
+
+      const DYNAMICS_META = [
+        { type: 'wordbank', name: '1. Banco de Palabras', icon: '🧩', desc: 'Construye protocolos clave ordenando fichas.' },
+        { type: 'match', name: '2. Emparejamiento Clásico', icon: '🔗', desc: 'Une 4 siglas o términos con su acción clínica.' },
+        { type: 'visual', name: '3. Selección Visual', icon: '🖼️', desc: 'Elige la ilustración técnica SVG correcta.' },
+        { type: 'fillblank', name: '4. Completar el Espacio', icon: '✍️', desc: 'Selecciona la cifra o término médico exacto.' },
+        { type: 'dictation', name: '5. Dictado y Escucha', icon: '🎧', desc: 'Escucha un reporte del 9-1-1 y transcríbelo.' },
+        { type: 'speaking', name: '6. Reto de Pronunciación', icon: '🎙️', desc: 'Emite comandos críticos de emergencia en voz alta.' },
+        { type: 'reading', name: '7. Comprensión Lectora', icon: '📄', desc: 'Analiza un parte clínico FRAP y decide la prioridad.' }
+      ];
+
+      const QUESTION_BANK = [
+        { id: 'wb_1', module: 2, type: 'wordbank', diagram: '3s', prompt: 'Construye la "Regla del YO" del Primer Respondiente tocando las fichas en el orden exacto:', targetWords: ['Primero yo,', 'después yo', 'y siempre yo'], distractorWords: ['luego el paciente', 'sin guantes'], explanation: 'La Regla del YO recuerda que el auxiliador nunca debe convertirse en una víctima adicional.' },
+        { id: 'wb_2', module: 3, type: 'wordbank', diagram: 'xabcde', prompt: 'Ordena la secuencia completa de la Evaluación Primaria de Trauma (Manual 2026):', targetWords: ['X Hemorragia', 'A Vía Aérea', 'B Ventilación', 'C Circulación', 'D Déficit', 'E Exposición'], distractorWords: ['F Fracturas', 'G Glucosa'], explanation: 'La X (hemorragia exanguinante) antecede a A-B-C-D-E porque mata en menos de 3 a 5 minutos.' },
+        { id: 'wb_3', module: 7, type: 'wordbank', diagram: 'camaleon', prompt: 'Construye la estrategia CAMALEÓN para detectar un Evento Vascular Cerebral (EVC):', targetWords: ['CAra colgada,', 'MAno pesada,', 'LEngua trabada,', 'acciÓN 9-1-1'], distractorWords: ['Ojo rojo,', 'Pie frío,'], explanation: 'CAMALEÓN permite reconocer un EVC y activar el traslado urgente anotando la hora de inicio.' },
+        { id: 'wb_4', module: 1, type: 'wordbank', diagram: '3s', prompt: 'Forma la regla de las "3 S" al aproximarte a cualquier escena de emergencia:', targetWords: ['1. Seguridad,', '2. Escena,', '3. Situación'], distractorWords: ['4. Suturar,', '5. Salir'], explanation: 'Seguridad, Escena y Situación se evalúan antes de tener contacto físico con el paciente.' },
+        { id: 'wb_5', module: 6, type: 'wordbank', diagram: 'cpr', prompt: 'Ordena la secuencia correcta de uso del Desfibrilador Externo Automático (DEA):', targetWords: ['Encender el DEA,', 'colocar parches secos,', 'alejar a todos,', 'oprimir descarga'], distractorWords: ['mojar el pecho,', 'quitar parches'], explanation: 'Nadie debe tocar al paciente durante el análisis del ritmo ni en el momento de la descarga.' },
+
+        { id: 'mt_1', module: 3, type: 'match', diagram: 'xabcde', prompt: 'Empareja cada letra de la escala neurológica ADVI con su significado clínico:', pairs: [
+          { left: 'A - Alerta', right: 'Paciente despierto, orientado y abre ojos espontáneamente' },
+          { left: 'D - Estímulo Verbal', right: 'Responde únicamente al estímulo de voz alta' },
+          { left: 'V - Estímulo Doloroso', right: 'Reacciona solo ante estímulo doloroso controlado' },
+          { left: 'I - Inconsciente', right: 'No responde a estímulos verbales ni dolorosos' }
+        ], explanation: 'La escala ADVI evalúa rápidamente el estado de conciencia en la letra D.' },
+        { id: 'mt_2', module: 4, type: 'match', diagram: 'xabcde', prompt: 'Empareja cada signo vital normal en adulto con su rango de referencia:', pairs: [
+          { left: 'Pulso (FC)', right: '60 a 100 latidos por minuto' },
+          { left: 'Respiración (FR)', right: '12 a 20 respiraciones por minuto' },
+          { left: 'Llenado Capilar', right: 'Menor a 2 segundos' },
+          { left: 'Temperatura', right: '36.5 °C a 37.5 °C' }
+        ], explanation: 'Valores fuera de rango alertan sobre shock, insuficiencia respiratoria o infección.' },
+        { id: 'mt_3', module: 8, type: 'match', diagram: 'burns', prompt: 'Empareja cada sigla del protocolo RICE para lesiones musculoesqueléticas:', pairs: [
+          { left: 'R - Reposo', right: 'Suspender actividad y evitar apoyar la extremidad' },
+          { left: 'I - Hielo', right: 'Frío local envuelto en paño por 15-20 minutos' },
+          { left: 'C - Compresión', right: 'Vendaje elástico firme sin cortar circulación' },
+          { left: 'E - Elevación', right: 'Mantener extremidad por encima del nivel del corazón' }
+        ], explanation: 'RICE controla el edema y el dolor en esguinces y distensiones.' },
+        { id: 'mt_4', module: 5, type: 'match', diagram: 'bleeding', prompt: 'Empareja cada tipo de hemorragia con su manejo correcto:', pairs: [
+          { left: 'Arterial exanguinante', right: 'Torniquete 5-7 cm arriba de herida en extremidad' },
+          { left: 'Objeto empalado', right: 'NO retirar; estabilizar con gasas alrededor' },
+          { left: 'Epistaxis (nariz)', right: 'Cabeza hacia adelante y presionar alas nasales' },
+          { left: 'Parte amputada', right: 'Gasa húmeda en bolsa sellada dentro de bolsa con hielo' }
+        ], explanation: 'Cada tipo de sangrado requiere una técnica específica para evitar agravar la lesión.' },
+        { id: 'mt_5', module: 9, type: 'match', diagram: 'burns', prompt: 'Empareja cada urgencia ambiental o tóxica con su manejo correcto:', pairs: [
+          { left: 'Golpe de Calor', right: 'Enfriamiento rápido en cuello, axilas e ingles' },
+          { left: 'Hipotermia', right: 'Retirar ropa mojada, aislar y cubrir con manta térmica' },
+          { left: 'Ingesta de Cáustico', right: 'Prohibido inducir vómito; llamar al 9-1-1' },
+          { left: 'Picadura Ponzoñosa', right: 'Reposo, inmovilizar a nivel del corazón y traslado urgente' }
+        ], explanation: 'Actuar con precisión evita complicaciones graves en emergencias ambientales y tóxicas.' },
+
+        { id: 'vis_1', module: 5, type: 'visual', diagram: 'bleeding', prompt: 'SELECCIÓN VISUAL: Elige la tarjeta ilustrada que muestra la colocación CORRECTA del torniquete en una hemorragia de brazo:', cards: [
+          { label: 'Opción A', caption: '5 a 7 cm arriba de la herida (nunca sobre articulación)', isCorrect: true, svg: `<svg viewBox="0 0 160 95" class="w-full h-24"><rect x="15" y="34" width="130" height="26" rx="13" fill="#fde68a" stroke="#92400e" stroke-width="2"/><circle cx="80" cy="47" r="7" fill="#dc2626"/><text x="80" y="75" text-anchor="middle" font-size="8" font-weight="800" fill="#b91c1c">Codo</text><path d="M115 47 L123 42 L120 53 Z" fill="#b91c1c"/><text x="118" y="25" text-anchor="middle" font-size="8" font-weight="800" fill="#b91c1c">Herida</text><rect x="42" y="30" width="12" height="34" rx="3" fill="#1e3a8a"/><text x="48" y="22" text-anchor="middle" font-size="8" font-weight="900" fill="#15803d">5-7 cm ✓</text></svg>` },
+          { label: 'Opción B', caption: 'Directamente encima de la articulación del codo', isCorrect: false, svg: `<svg viewBox="0 0 160 95" class="w-full h-24"><rect x="15" y="34" width="130" height="26" rx="13" fill="#fde68a" stroke="#92400e" stroke-width="2"/><rect x="74" y="30" width="12" height="34" rx="3" fill="#b91c1c"/><text x="80" y="22" text-anchor="middle" font-size="8" font-weight="900" fill="#b91c1c">Sobre Codo ✕</text><path d="M115 47 L123 42 L120 53 Z" fill="#b91c1c"/></svg>` },
+          { label: 'Opción C', caption: 'Por debajo de la herida hacia la muñeca', isCorrect: false, svg: `<svg viewBox="0 0 160 95" class="w-full h-24"><rect x="15" y="34" width="130" height="26" rx="13" fill="#fde68a" stroke="#92400e" stroke-width="2"/><path d="M75 47 L83 42 L80 53 Z" fill="#b91c1c"/><text x="78" y="24" text-anchor="middle" font-size="8" font-weight="800" fill="#b91c1c">Herida</text><rect x="112" y="30" width="12" height="34" rx="3" fill="#b91c1c"/><text x="118" y="24" text-anchor="middle" font-size="8" font-weight="900" fill="#b91c1c">Debajo ✕</text></svg>` }
+        ], explanation: 'El torniquete se coloca de 5 a 7 cm por arriba de la herida y nunca sobre articulaciones.' },
+        { id: 'vis_2', module: 5, type: 'visual', diagram: 'bleeding', prompt: 'SELECCIÓN VISUAL: ¿Cuál ilustración muestra el manejo CORRECTO de un sangrado nasal (Epistaxis)?', cards: [
+          { label: 'Opción A', caption: 'Inclinar cabeza ligeramente hacia adelante y presionar alas nasales', isCorrect: true, svg: `<svg viewBox="0 0 160 95" class="w-full h-24"><defs><marker id="arrGreen" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#15803d"/></marker></defs><circle cx="85" cy="42" r="22" fill="#fde68a" stroke="#92400e" stroke-width="2"/><path d="M63 45 L53 50 L63 53" fill="#fde68a" stroke="#92400e" stroke-width="2"/><path d="M45 30 Q35 45 45 60" fill="none" stroke="#15803d" stroke-width="2.5" marker-end="url(#arrGreen)"/><text x="80" y="84" text-anchor="middle" font-size="8.5" font-weight="900" fill="#15803d">Adelante + Presión ✓</text></svg>` },
+          { label: 'Opción B', caption: 'Echar la cabeza totalmente hacia atrás mirando al techo', isCorrect: false, svg: `<svg viewBox="0 0 160 95" class="w-full h-24"><circle cx="80" cy="45" r="22" fill="#fde68a" stroke="#92400e" stroke-width="2"/><path d="M80 23 L76 13 L85 23" fill="#fde68a" stroke="#92400e" stroke-width="2"/><text x="80" y="84" text-anchor="middle" font-size="8.5" font-weight="900" fill="#b91c1c">Cabeza Atrás ✕</text></svg>` },
+          { label: 'Opción C', caption: 'Acostar boca arriba sin aplicar presión nasal', isCorrect: false, svg: `<svg viewBox="0 0 160 95" class="w-full h-24"><rect x="25" y="45" width="110" height="16" rx="8" fill="#cbd5e1"/><circle cx="42" cy="36" r="13" fill="#fde68a" stroke="#92400e" stroke-width="2"/><text x="80" y="84" text-anchor="middle" font-size="8.5" font-weight="900" fill="#b91c1c">Acostado Plano ✕</text></svg>` }
+        ], explanation: 'Inclinar la cabeza hacia adelante evita tragar sangre y reduce el riesgo de vómito o asfixia.' },
+        { id: 'vis_3', module: 6, type: 'visual', diagram: 'cpr', prompt: 'SELECCIÓN VISUAL: Selecciona la ubicación CORRECTA de los parches del DEA en un adulto:', cards: [
+          { label: 'Opción A', caption: 'Debajo de clavícula derecha y costado izquierdo debajo de axila', isCorrect: true, svg: `<svg viewBox="0 0 160 95" class="w-full h-24"><rect x="45" y="14" width="70" height="65" rx="14" fill="#e2e8f0" stroke="#475569" stroke-width="2"/><rect x="53" y="22" width="18" height="14" rx="3" fill="#15803d"/><rect x="92" y="48" width="18" height="16" rx="3" fill="#15803d"/><line x1="62" y1="36" x2="101" y2="48" stroke="#b91c1c" stroke-width="2" stroke-dasharray="3"/><text x="80" y="90" text-anchor="middle" font-size="8.5" font-weight="900" fill="#15803d">Eje Cardíaco ✓</text></svg>` },
+          { label: 'Opción B', caption: 'Ambos parches pegados juntos en el abdomen', isCorrect: false, svg: `<svg viewBox="0 0 160 95" class="w-full h-24"><rect x="45" y="14" width="70" height="65" rx="14" fill="#e2e8f0" stroke="#475569" stroke-width="2"/><rect x="60" y="56" width="16" height="14" rx="3" fill="#b91c1c"/><rect x="82" y="56" width="16" height="14" rx="3" fill="#b91c1c"/><text x="80" y="90" text-anchor="middle" font-size="8.5" font-weight="900" fill="#b91c1c">Abdomen ✕</text></svg>` },
+          { label: 'Opción C', caption: 'Uno encima del otro en el hombro izquierdo', isCorrect: false, svg: `<svg viewBox="0 0 160 95" class="w-full h-24"><rect x="45" y="14" width="70" height="65" rx="14" fill="#e2e8f0" stroke="#475569" stroke-width="2"/><rect x="92" y="20" width="18" height="15" rx="3" fill="#b91c1c"/><rect x="95" y="23" width="18" height="15" rx="3" fill="#991b1b"/><text x="80" y="90" text-anchor="middle" font-size="8.5" font-weight="900" fill="#b91c1c">Superpuestos ✕</text></svg>` }
+        ], explanation: 'La colocación correcta permite que la descarga eléctrica atraviese el corazón de forma efectiva.' },
+        { id: 'vis_4', module: 8, type: 'visual', diagram: 'burns', prompt: 'SELECCIÓN VISUAL: Elige la tarjeta que muestra el tratamiento correcto de una quemadura térmica:', cards: [
+          { label: 'Opción A', caption: 'Agua fresca corriente 10 a 20 min y retirar anillos/relojes', isCorrect: true, svg: `<svg viewBox="0 0 160 95" class="w-full h-24"><path d="M55 15 L105 15" stroke="#1e3a8a" stroke-width="4"/><path d="M70 18 L66 45 M80 18 L80 48 M90 18 L94 45" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="4"/><rect x="55" y="48" width="50" height="20" rx="9" fill="#fde68a" stroke="#92400e" stroke-width="2"/><text x="80" y="86" text-anchor="middle" font-size="8.5" font-weight="900" fill="#15803d">Agua Fresca 10-20 min ✓</text></svg>` },
+          { label: 'Opción B', caption: 'Cubos de hielo directo sobre la piel quemada', isCorrect: false, svg: `<svg viewBox="0 0 160 95" class="w-full h-24"><rect x="55" y="48" width="50" height="20" rx="9" fill="#fca5a5" stroke="#b91c1c" stroke-width="2"/><rect x="64" y="32" width="14" height="14" fill="#bae6fd" stroke="#0284c7"/><rect x="82" y="32" width="14" height="14" fill="#bae6fd" stroke="#0284c7"/><text x="80" y="86" text-anchor="middle" font-size="8.5" font-weight="900" fill="#b91c1c">Hielo Directo ✕</text></svg>` },
+          { label: 'Opción C', caption: 'Untar pasta dental, aceite o café sobre la quemadura', isCorrect: false, svg: `<svg viewBox="0 0 160 95" class="w-full h-24"><rect x="55" y="48" width="50" height="20" rx="9" fill="#fca5a5" stroke="#b91c1c" stroke-width="2"/><path d="M62 46 Q80 34 98 46" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/><text x="80" y="86" text-anchor="middle" font-size="8.5" font-weight="900" fill="#b91c1c">Untar Remedios ✕</text></svg>` }
+        ], explanation: 'El agua fresca corriente enfría la zona sin dañar el tejido como el hielo ni retener calor como los ungüentos.' },
+
+        { id: 'fb_1', module: 6, type: 'fillblank', diagram: 'cpr', prompt: 'Completa los parámetros exactos de la RCP de alta calidad en el adulto (AHA 2025):', sentenceBefore: 'En un adulto en paro cardíaco se aplican de', sentenceAfter: 'compresiones por minuto, con una profundidad de 5 a 6 cm.', options: ['100 a 120', '60 a 80', '140 a 160', '30 a 50'], correctIndex: 0, explanation: 'La frecuencia recomendada es de 100 a 120 compresiones por minuto.' },
+        { id: 'fb_2', module: 5, type: 'fillblank', diagram: 'bleeding', prompt: 'Completa la distancia correcta de colocación del torniquete:', sentenceBefore: 'El torniquete debe colocarse de', sentenceAfter: 'por arriba de la herida hemorrágica, evitando siempre las articulaciones.', options: ['5 a 7 cm', '1 a 2 cm', '20 a 30 cm', '15 a 20 cm'], correctIndex: 0, explanation: 'Colocarlo 5 a 7 cm por encima de la herida permite ocluir la arteria sin dañar articulaciones.' },
+        { id: 'fb_3', module: 7, type: 'fillblank', diagram: 'camaleon', prompt: 'Completa el manejo en hipoglucemia con paciente consciente:', sentenceBefore: 'Si la persona está consciente y puede tragar sin riesgo, se le puede dar medio vaso de jugo o', sentenceAfter: 'y vigilar su respuesta.', options: ['refresco regular', 'insulina extra', 'alcohol'], correctIndex: 0, explanation: 'Solo si está consciente y traga bien puede recibir azúcar oral; nunca si está somnolienta o inconsciente.' },
+        { id: 'fb_4', module: 1, type: 'fillblank', diagram: '3s', prompt: 'Completa la ventana crítica inicial tras una emergencia:', sentenceBefore: 'Durante los', sentenceAfter: 'posteriores a un incidente, las acciones inmediatas determinan la supervivencia.', options: ['primeros 5 minutos', 'primeras 3 horas', 'primeros 45 minutos'], correctIndex: 0, explanation: 'Los primeros 5 minutos antes de que llegue la ambulancia son decisivos.' },
+        { id: 'fb_5', module: 8, type: 'fillblank', diagram: 'burns', prompt: 'Completa el porcentaje de superficie corporal quemada según la Regla de los 9 en el adulto:', sentenceBefore: 'En un adulto, cada extremidad inferior completa equivale al', sentenceAfter: 'de la superficie corporal total.', options: ['18%', '9%', '1%', '36%'], correctIndex: 0, explanation: 'En el adulto, cada pierna completa representa el 18% (36% ambas piernas).' },
+
+        { id: 'dic_1', module: 2, type: 'dictation', diagram: '3s', prompt: 'DICTADO Y ESCUCHA: Escucha el reporte al 9-1-1 y selecciona la transcripción exacta:', audioText: 'Atención unidad médica: adulto inconsciente tras caída, presenta sangrado abundante en brazo y respira con dificultad.', options: [
+          'Adulto inconsciente tras caída, presenta sangrado abundante en brazo y respira con dificultad.',
+          'Menor consciente en parque por raspón leve en rodilla sin sangrado.',
+          'Adulto despierto solicitando curita en dedo índice.'
+        ], correctIndex: 0, explanation: 'Reportar ubicación, mecanismo, número de víctimas y estado clínico agiliza el despacho.' },
+        { id: 'dic_2', module: 6, type: 'dictation', diagram: 'cpr', prompt: 'DICTADO Y ESCUCHA: Escucha la indicación del DEA y elige la acción ordenada:', audioText: 'Analizando el ritmo cardíaco, no toque al paciente. Se recomienda descarga. Aléjese y oprima el botón de descarga.', options: [
+          'Verificar que nadie toque al paciente, gritar ¡Todos fuera! y oprimir el botón de descarga.',
+          'Seguir comprimiendo el pecho mientras se aplica la descarga.',
+          'Apagar el DEA y retirar los parches.'
+        ], correctIndex: 0, explanation: 'Alejar a todos evita descargas accidentales.' },
+        { id: 'dic_3', module: 7, type: 'dictation', diagram: 'camaleon', prompt: 'DICTADO Y ESCUCHA: Escucha la llamada y detecta el evento neurológico:', audioText: 'Tiene un lado de la cara caído, el brazo pesado y se le traba la lengua al hablar.', options: [
+          'Sospecha de Evento Vascular Cerebral (EVC — estrategia CAMALEÓN).',
+          'Esguince de muñeca por caída leve.',
+          'Hipotermia por exposición a lluvia.'
+        ], correctIndex: 0, explanation: 'CAra colgada, MAno pesada y LEngua trabada alertan sobre un posible EVC.' },
+        { id: 'dic_4', module: 3, type: 'dictation', diagram: 'xabcde', prompt: 'DICTADO Y ESCUCHA: Escucha la valoración neurológica y elige el nivel ADVI:', audioText: 'El paciente no responde a la voz, pero retira la mano cuando se presiona el trapecio.', options: [
+          'Estímulo Doloroso (D en ADVI).',
+          'Alerta total (A en ADVI).',
+          'Sin compromiso neurológico.'
+        ], correctIndex: 0, explanation: 'Reaccionar únicamente a un estímulo físico/doloroso corresponde a Estímulo Doloroso.' },
+
+        { id: 'spk_1', module: 6, type: 'speaking', diagram: 'cpr', prompt: 'RETO DE COMANDO DE VOZ: Di en voz alta la advertencia de seguridad antes de descargar con el DEA:', targetPhrase: '¡Todos fuera!', keywords: ['todos', 'fuera'], explanation: 'Confirmar que nadie toca al paciente es indispensable antes de aplicar la descarga.' },
+        { id: 'spk_2', module: 2, type: 'speaking', diagram: '3s', prompt: 'RETO DE COMANDO DE VOZ: Delega la llamada al sistema de emergencias señalando a una persona:', targetPhrase: 'Tú, llama al nueve uno uno', keywords: ['llama', 'nueve'], explanation: 'Señalar a una persona específica evita que todos asuman que alguien más llamará.' },
+        { id: 'spk_3', module: 1, type: 'speaking', diagram: '3s', prompt: 'RETO DE COMANDO DE VOZ: Pronuncia la Regla del YO de autoprotección:', targetPhrase: 'Primero yo, después yo y siempre yo', keywords: ['primero', 'yo'], explanation: 'Tu propia seguridad es siempre lo primero.' },
+        { id: 'spk_4', module: 3, type: 'speaking', diagram: 'xabcde', prompt: 'RETO DE COMANDO DE VOZ: Realiza el contacto verbal inicial para valorar respuesta:', targetPhrase: '¿Está usted bien?', keywords: ['esta', 'bien'], explanation: 'Preguntar en voz alta mientras tocas suavemente los hombros evalúa respuesta inicial.' },
+
+        { id: 'rd_1', module: 5, type: 'reading', diagram: 'bleeding', prompt: 'COMPRENSIÓN LECTORA (Caso Clínico): Lee la escena y decide la acción inmediata:', passage: 'Escena segura y guantes colocados. Un adulto presenta una herida profunda en el muslo con sangrado abundante que empapa la ropa en segundos.', question: '¿Cuál es la prioridad inmediata según XABCDE?', options: [
+          'Letra X: Detener de inmediato el sangrado abundante con presión directa, empaquetamiento o torniquete.',
+          'Letra E: Preguntar qué comió ayer antes de tocar la herida.',
+          'Moverlo caminando hasta la esquina.'
+        ], correctIndex: 0, explanation: 'Las hemorragias graves deben controlarse de inmediato.' },
+        { id: 'rd_2', module: 8, type: 'reading', diagram: 'burns', prompt: 'COMPRENSIÓN LECTORA: Calcula la superficie quemada según Regla de los 9:', passage: 'Un adulto sufre quemadura en toda la cara anterior del tronco (pecho y abdomen) y en un brazo completo.', question: '¿Qué porcentaje aproximado de superficie corporal quemada representa?', options: [
+          '27% (18% tronco anterior + 9% un brazo).',
+          '9% en total.',
+          '50% en total.'
+        ], correctIndex: 0, explanation: 'Tronco anterior (18%) + un brazo completo (9%) = 27%.' },
+        { id: 'rd_3', module: 7, type: 'reading', diagram: 'camaleon', prompt: 'COMPRENSIÓN LECTORA: Analiza el caso de sangrado nasal:', passage: 'Una persona presenta sangrado nasal tras un golpe leve en la nariz y está sentada y consciente.', question: '¿Cuál es la conducta correcta?', options: [
+          'Inclinar la cabeza ligeramente hacia adelante y presionar la parte blanda de la nariz por 10 minutos.',
+          'Inclinar la cabeza hacia atrás y acostarla boca arriba.',
+          'Introducir algodón con alcohol.'
+        ], correctIndex: 0, explanation: 'Cabeza hacia adelante y presión firme continua por 10 minutos.' },
+        { id: 'rd_4', module: 10, type: 'reading', diagram: 'xabcde', prompt: 'COMPRENSIÓN LECTORA: Evalúa la movilización ante peligro:', passage: 'Hay humo denso y fuego avanzando en una habitación donde se encuentra una persona lesionada.', question: '¿Qué aplica según el Manual Cnt Mexico 2026?', options: [
+          'Realizar un arrastre de emergencia hacia zona segura debido al peligro inminente.',
+          'Dejarla ahí sin moverla pese al fuego.',
+          'Intentar sentarla y darle agua.'
+        ], correctIndex: 0, explanation: 'Solo ante peligro inminente se realiza movilización de emergencia.' }
+      ];
+
+      function buildLevelExercises(levelNumber) {
+        const moduleIndex = Math.ceil(levelNumber / 10);
+        const allTypes = ['wordbank', 'match', 'visual', 'fillblank', 'dictation', 'speaking', 'reading'];
+        const chosen = [];
+        const usedIds = new Set();
+
+        allTypes.forEach((dynType, idx) => {
+          let pool = QUESTION_BANK.filter(q => q.type === dynType && q.module === moduleIndex);
+          if (pool.length === 0) {
+            pool = QUESTION_BANK.filter(q => q.type === dynType);
+          }
+          const pick = pool[(levelNumber + idx) % pool.length];
+          if (pick && !usedIds.has(pick.id)) {
+            const clone = JSON.parse(JSON.stringify(pick));
+            clone.scenarioTag = `Nivel ${levelNumber} • Módulo ${moduleIndex}`;
+            chosen.push(clone);
+            usedIds.add(pick.id);
+          }
+        });
+
+        return chosen;
+      }
+
+      function buildSingleDynamicPractice(dynType) {
+        const pool = QUESTION_BANK.filter(q => q.type === dynType);
+        return shuffleArray(pool).slice(0, Math.min(4, pool.length)).map(q => JSON.parse(JSON.stringify(q)));
+      }
+
+      const MANUAL_TOPICS = [
+        { mod: 'Módulo 1 y 2', title: 'Regla del YO, 3 S y Activación 9-1-1', color: 'border-red-700', items: [
+          'Regla del YO: Primero yo, después yo y siempre yo.',
+          '3 S: 1) Seguridad, 2) Escena, 3) Situación antes de actuar.',
+          '9-1-1: Ubicación exacta con referencias, qué ocurrió, número de víctimas, estado clínico y teléfono. Nunca colgar primero.'
+        ]},
+        { mod: 'Módulo 3', title: 'Evaluación Primaria XABCDE y Escala ADVI', color: 'border-blue-900', items: [
+          'X: Hemorragia exanguinante | A: Vía aérea + cervical | B: Buena respiración (12-20 rpm) | C: Circulación | D: Déficit neurológico (ADVI) | E: Exposición y evitar hipotermia.'
+        ]},
+        { mod: 'Módulo 4', title: 'Evaluación Secundaria SAMPLE y Signos Vitales', color: 'border-emerald-700', items: [
+          'SAMPLE: Signos y síntomas, Alergias, Medicamentos, Padecimientos, Última ingesta, Eventos previos.',
+          'Pulso adulto: 60-100 lpm | Respiración: 12-20 rpm | Llenado capilar: < 2 segundos.'
+        ]},
+        { mod: 'Módulo 5', title: 'Control de Hemorragias y Estado de Shock', color: 'border-red-700', items: [
+          'Presión directa, empaquetamiento de heridas profundas y torniquete 5-7 cm arriba de la herida (anotar hora).',
+          'Objetos empalados: NO retirar, estabilizar. Amputaciones: gasa húmeda en bolsa sellada dentro de agua y hielo indirecto.',
+          'Shock: cabeza plana sin almohada, piernas elevadas 20-30 cm (si no hay contraindicación) y manta térmica.'
+        ]},
+        { mod: 'Módulo 6', title: 'Soporte Vital Básico (AHA 2025), OVACE y DEA', color: 'border-emerald-700', items: [
+          'RCP: 100-120 compresiones/min; adulto 5-6 cm, niño ~5 cm, lactante ~4 cm.',
+          'OVACE consciente grave: alternar 5 golpes entre omóplatos y 5 compresiones abdominales (o torácicas en embarazada/abdomen voluminoso).',
+          'DEA: encender, parches en pecho seco, ¡Todos fuera! antes de analizar/descargar.'
+        ]},
+        { mod: 'Módulo 7 a 10', title: 'Emergencias Médicas, Quemaduras, Trauma y Movilización', color: 'border-blue-900', items: [
+          'EVC: CAMALEÓN (CAra colgada, MAno pesada, LEngua trabada, acciÓN 9-1-1).',
+          'Quemaduras: agua corriente fresca 10-20 min; NO hielo, NO pomadas/pasta dental, NO reventar ampollas.',
+          'Movilización: solo ante peligro inminente manteniendo alineación.'
+        ]}
+      ];
+
+      /* =====================================================================
+         UTILIDADES Y RENDERIZADO
+         ===================================================================== */
+      function showToast(msg) {
+        const toast = document.getElementById('toast-banner');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 2800);
+      }
+
+      function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function getCurrentUnlockedLevel() {
+        if (appState.completedLevels.length === 0) return 1;
+        return Math.min(100, Math.max(...appState.completedLevels) + 1);
+      }
+
+      function updateTopBar() {
+        document.getElementById('top-streak').textContent = appState.streak;
+        document.getElementById('top-xp').textContent = appState.xp;
+        document.getElementById('top-hearts').textContent = appState.hearts;
+        document.getElementById('btn-sound-toggle').textContent = appState.soundEnabled ? '🔊' : '🔇';
+
+        const completedCount = appState.completedLevels.length;
+        document.getElementById('global-progress-text').textContent = `${completedCount} / 100`;
+        document.getElementById('global-progress-bar').style.width = `${completedCount}%`;
+
+        document.getElementById('record-match-madness').textContent = appState.bestMatchMadness || 0;
+        document.getElementById('record-ramp-up').textContent = appState.bestRampUp || 0;
+      }
+
+      function renderPath() {
+        const container = document.getElementById('modules-container');
+        if (!container) return;
+        container.innerHTML = '';
+
+        const currentLevel = getCurrentUnlockedLevel();
+        const zigZagOffsets = [0, 36, 56, 36, 0, -36, -56, -36, 0, 24];
+
+        MODULES.forEach(mod => {
+          const modSection = document.createElement('div');
+          modSection.className = 'space-y-5';
+
+          const startLvl = (mod.id - 1) * 10 + 1;
+          const endLvl = mod.id * 10;
+          let completedInMod = 0;
+          for (let l = startLvl; l <= endLvl; l++) {
+            if (appState.completedLevels.includes(l)) completedInMod++;
+          }
+
+          const header = document.createElement('div');
+          header.className = `bg-gradient-to-r ${mod.color} text-white rounded-2xl p-4 sm:p-5 shadow-md border-b-4 ${mod.border} flex items-center justify-between gap-3`;
+          header.innerHTML = `
+            <div>
+              <div class="text-xs font-black uppercase tracking-wider text-white/80">Unidad ${mod.id} de 10 • ${completedInMod}/10 completados</div>
+              <h2 class="text-base sm:text-lg font-black leading-snug mt-0.5">${mod.title}</h2>
+              <p class="text-xs text-white/90 font-semibold mt-0.5">${mod.subtitle}</p>
+            </div>
+            <div class="text-3xl sm:text-4xl bg-white/15 w-14 h-14 rounded-2xl flex items-center justify-center shrink-0">${mod.icon}</div>
+          `;
+          modSection.appendChild(header);
+
+          const pathWrapper = document.createElement('div');
+          pathWrapper.className = 'flex flex-col items-center gap-4 py-2';
+
+          for (let i = 0; i < 10; i++) {
+            const levelNum = startLvl + i;
+            const isCompleted = appState.completedLevels.includes(levelNum);
+            const isCurrent = levelNum === currentLevel && !isCompleted;
+            const isUnlocked = levelNum <= currentLevel;
+            const isBoss = levelNum % 10 === 0;
+
+            const row = document.createElement('div');
+            row.className = 'flex flex-col items-center relative';
+            row.style.transform = `translateX(${zigZagOffsets[i]}px)`;
+
+            if (isCurrent) {
+              row.id = 'current-level-anchor';
+              const tag = document.createElement('div');
+              tag.className = 'mb-1.5 px-3 py-0.5 rounded-full bg-red-700 text-white text-[11px] font-black uppercase tracking-wider shadow';
+              tag.textContent = '¡Empezar aquí!';
+              row.appendChild(tag);
+            }
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.disabled = !isUnlocked;
+
+            let btnClasses = 'node-btn relative w-16 h-16 rounded-full flex flex-col items-center justify-center font-black border-4 ';
+            if (isCompleted) btnClasses += 'bg-emerald-700 border-emerald-900 text-white';
+            else if (isCurrent) btnClasses += `${mod.badgeBg} border-white text-white current-pulse`;
+            else if (isUnlocked) btnClasses += `${mod.badgeBg} border-slate-200 text-white`;
+            else btnClasses += 'bg-slate-200 border-slate-300 text-slate-400 cursor-not-allowed';
+            btn.className = btnClasses;
+
+            btn.innerHTML = `
+              <span class="text-lg sm:text-xl leading-none">${isCompleted ? '⭐' : (isBoss ? '🏆' : (isUnlocked ? '✚' : '🔒'))}</span>
+              <span class="text-xs font-black mt-0.5">Nv.${levelNum}</span>
+            `;
+
+            btn.addEventListener('click', () => {
+              if (!isUnlocked) {
+                showToast(`Completa el nivel ${currentLevel} primero.`);
+                return;
+              }
+              startLevel(levelNum);
+            });
+
+            row.appendChild(btn);
+            pathWrapper.appendChild(row);
+          }
+
+          modSection.appendChild(pathWrapper);
+          container.appendChild(modSection);
+        });
+      }
+
+      function renderManual(filterText = '') {
+        const container = document.getElementById('manual-cards-container');
+        if (!container) return;
+        container.innerHTML = '';
+
+        const query = filterText.trim().toLowerCase();
+        const filtered = MANUAL_TOPICS.filter(topic => {
+          if (!query) return true;
+          return topic.title.toLowerCase().includes(query)
+            || topic.mod.toLowerCase().includes(query)
+            || topic.items.some(item => item.toLowerCase().includes(query));
+        });
+
+        filtered.forEach(topic => {
+          const card = document.createElement('div');
+          card.className = `bg-white rounded-2xl border-2 border-slate-200 border-l-8 ${topic.color} p-4 shadow-sm space-y-2`;
+          card.innerHTML = `
+            <div class="text-[11px] font-black uppercase tracking-wider text-slate-400">${topic.mod}</div>
+            <h3 class="text-base font-black text-blue-950">${topic.title}</h3>
+            <ul class="space-y-1.5 pt-1">${topic.items.map(i => `<li class="text-xs sm:text-sm text-slate-700 leading-relaxed flex gap-2"><span class="text-red-700 font-black">•</span><span>${i}</span></li>`).join('')}</ul>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      function renderProfile() {
+        const completedCount = appState.completedLevels.length;
+        const nameInput = document.getElementById('player-name-input');
+        const diplomaName = document.getElementById('diploma-student-name');
+        const rankBadge = document.getElementById('player-rank-badge');
+
+        if (nameInput && nameInput.value !== appState.playerName) nameInput.value = appState.playerName;
+        if (diplomaName) diplomaName.textContent = appState.playerName || 'Primer Respondiente CNT';
+
+        let rank = 'Aspirante a Primer Respondiente';
+        if (completedCount >= 100) rank = 'Primer Respondiente Acreditado Cnt Mexico (100%)';
+        else if (completedCount >= 70) rank = 'Auxiliador Avanzado de Trauma y SVB';
+        else if (completedCount >= 40) rank = 'Respondiente Intermedio de Emergencias';
+        else if (completedCount >= 10) rank = 'Brigadista Básico Activo';
+        if (rankBadge) rankBadge.textContent = `Rango: ${rank}`;
+
+        document.getElementById('stat-levels').textContent = `${completedCount}/100`;
+        document.getElementById('stat-xp').textContent = appState.xp;
+        const acc = appState.totalAnswered > 0 ? Math.round((appState.totalCorrect / appState.totalAnswered) * 100) : 100;
+        document.getElementById('stat-accuracy').textContent = `${acc}%`;
+        document.getElementById('stat-streak').textContent = `${appState.streak} día${appState.streak === 1 ? '' : 's'}`;
+
+        const badgesGrid = document.getElementById('badges-grid');
+        badgesGrid.innerHTML = '';
+        MODULES.forEach(mod => {
+          const startLvl = (mod.id - 1) * 10 + 1;
+          const endLvl = mod.id * 10;
+          let done = 0;
+          for (let l = startLvl; l <= endLvl; l++) {
+            if (appState.completedLevels.includes(l)) done++;
+          }
+          const earned = done === 10;
+          const badge = document.createElement('div');
+          badge.className = `p-3 rounded-2xl border-2 text-center ${earned ? 'bg-emerald-50 border-emerald-600 shadow-sm' : 'bg-slate-50 border-slate-200 opacity-60'}`;
+          badge.innerHTML = `
+            <div class="text-2xl mb-1">${earned ? mod.icon : '🔒'}</div>
+            <div class="text-xs font-black text-blue-950">Módulo ${mod.id}</div>
+            <div class="text-[10px] font-bold ${earned ? 'text-emerald-700' : 'text-slate-400'}">${done}/10 niveles</div>
+          `;
+          badgesGrid.appendChild(badge);
+        });
+
+        const diplomaStatus = document.getElementById('diploma-status');
+        if (completedCount >= 100) {
+          diplomaStatus.textContent = '✅ COMPLETADO (100/100 NIVELES)';
+          diplomaStatus.className = 'font-black text-emerald-700';
+        } else {
+          diplomaStatus.textContent = `En curso (${completedCount}/100 niveles completados)`;
+          diplomaStatus.className = 'font-black text-amber-600';
+        }
+      }
+
+      /* =====================================================================
+         MOTOR DE LECCIONES (7 DINÁMICAS)
+         ===================================================================== */
+      let activeLesson = null;
+      let activeSpeechRec = null;
+
+      function startLevel(levelNumber) {
+        if (appState.hearts <= 0) {
+          showOutOfHeartsModal();
+          return;
+        }
+        playTone('click');
+        activeLesson = {
+          mode: 'level',
+          levelNumber,
+          titleLabel: `Nivel ${levelNumber} • Módulo ${Math.ceil(levelNumber / 10)}`,
+          exercises: buildLevelExercises(levelNumber),
+          currentIndex: 0,
+          correctInSession: 0,
+          answeredCurrent: false,
+          userAnswerState: null
+        };
+        document.getElementById('lesson-modal').classList.remove('hidden');
+        renderCurrentExercise();
+      }
+
+      function startDynamicPractice(dynType, dynName) {
+        if (appState.hearts <= 0) {
+          showOutOfHeartsModal();
+          return;
+        }
+        playTone('click');
+        activeLesson = {
+          mode: 'practice',
+          levelNumber: null,
+          titleLabel: `Práctica: ${dynName}`,
+          exercises: buildSingleDynamicPractice(dynType),
+          currentIndex: 0,
+          correctInSession: 0,
+          answeredCurrent: false,
+          userAnswerState: null
+        };
+        document.getElementById('dynamics-picker-modal').classList.add('hidden');
+        document.getElementById('lesson-modal').classList.remove('hidden');
+        renderCurrentExercise();
+      }
+
+      function renderCurrentExercise() {
+        const lesson = activeLesson;
+        if (!lesson) return;
+        if (activeSpeechRec) {
+          try { activeSpeechRec.stop(); } catch (e) {}
+          activeSpeechRec = null;
+        }
+
+        const ex = lesson.exercises[lesson.currentIndex];
+        lesson.answeredCurrent = false;
+        lesson.userAnswerState = null;
+
+        document.getElementById('lesson-level-label').textContent = lesson.titleLabel;
+        document.getElementById('lesson-step-label').textContent = `${lesson.currentIndex + 1} / ${lesson.exercises.length}`;
+        document.getElementById('lesson-progress-bar').style.width = `${((lesson.currentIndex + 1) / lesson.exercises.length) * 100}%`;
+        document.getElementById('lesson-hearts').textContent = appState.hearts;
+
+        const footer = document.getElementById('lesson-footer');
+        const feedbackBox = document.getElementById('feedback-box');
+        const actionBtn = document.getElementById('btn-lesson-action');
+
+        footer.className = 'p-4 sm:px-6 border-t-2 border-slate-200 bg-slate-50 transition-colors';
+        feedbackBox.classList.add('hidden');
+        feedbackBox.innerHTML = '';
+
+        actionBtn.textContent = 'Comprobar Respuesta';
+        actionBtn.disabled = true;
+        actionBtn.className = 'duo-btn w-full py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-600 border-emerald-900 text-white font-black text-base tracking-wide uppercase';
+
+        const body = document.getElementById('lesson-body');
+        body.innerHTML = '';
+
+        const typeLabels = {
+          wordbank: '🧩 1. Banco de Palabras',
+          match: '🔗 2. Emparejamiento Clásico',
+          visual: '🖼️ 3. Selección Visual',
+          fillblank: '✍️ 4. Completar el Espacio',
+          dictation: '🎧 5. Dictado y Escucha',
+          speaking: '🎙️ 6. Reto de Pronunciación / Voz',
+          reading: '📄 7. Comprensión Lectora'
+        };
+
+        const badgeRow = document.createElement('div');
+        badgeRow.className = 'flex flex-wrap items-center gap-2';
+        badgeRow.innerHTML = `
+          <span class="inline-block text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-blue-950 text-white">${typeLabels[ex.type] || 'Reto'}</span>
+          ${ex.scenarioTag ? `<span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-red-50 text-red-700 border border-red-200">${ex.scenarioTag}</span>` : ''}
+        `;
+        body.appendChild(badgeRow);
+
+        const promptEl = document.createElement('h3');
+        promptEl.className = 'text-base sm:text-lg font-black text-blue-950 leading-snug';
+        promptEl.textContent = ex.prompt;
+        body.appendChild(promptEl);
+
+        if (ex.type === 'wordbank') renderWordBankGame(ex, body);
+        else if (ex.type === 'match') renderMatchGame(ex, body);
+        else if (ex.type === 'visual') renderVisualGame(ex, body);
+        else if (ex.type === 'fillblank') renderFillBlankGame(ex, body);
+        else if (ex.type === 'dictation') renderDictationGame(ex, body);
+        else if (ex.type === 'speaking') renderSpeakingGame(ex, body);
+        else if (ex.type === 'reading') renderReadingGame(ex, body);
+      }
+
+      function renderWordBankGame(ex, container) {
+        const allChips = shuffleArray([
+          ...ex.targetWords.map((w, i) => ({ id: `t_${i}`, text: w })),
+          ...(ex.distractorWords || []).map((w, i) => ({ id: `d_${i}`, text: w }))
+        ]);
+        activeLesson.userAnswerState = { pool: allChips, selected: [] };
+
+        const answerTray = document.createElement('div');
+        answerTray.className = 'min-h-[88px] p-3.5 rounded-2xl bg-blue-50/70 border-2 border-dashed border-blue-900/30 flex flex-wrap gap-2 items-center';
+        const poolTray = document.createElement('div');
+        poolTray.className = 'flex flex-wrap gap-2 pt-2';
+
+        function redrawChips() {
+          const st = activeLesson.userAnswerState;
+          answerTray.innerHTML = '';
+          poolTray.innerHTML = '';
+          if (st.selected.length === 0) {
+            answerTray.innerHTML = '<span class="text-xs font-bold text-slate-400">Toca las fichas de abajo en orden...</span>';
+          } else {
+            st.selected.forEach((chip, idx) => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'duo-btn px-3.5 py-2 rounded-xl bg-blue-900 border-blue-950 text-white font-extrabold text-xs sm:text-sm';
+              btn.textContent = `${chip.text} ✕`;
+              btn.addEventListener('click', () => {
+                if (activeLesson.answeredCurrent) return;
+                playTone('click');
+                st.selected.splice(idx, 1);
+                st.pool.push(chip);
+                redrawChips();
+              });
+              answerTray.appendChild(btn);
+            });
+          }
+          st.pool.forEach((chip, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'duo-btn px-3.5 py-2 rounded-xl bg-white border-2 border-slate-300 hover:border-blue-900 text-blue-950 font-extrabold text-xs sm:text-sm';
+            btn.textContent = chip.text;
+            btn.addEventListener('click', () => {
+              if (activeLesson.answeredCurrent) return;
+              playTone('click');
+              st.pool.splice(idx, 1);
+              st.selected.push(chip);
+              redrawChips();
+            });
+            poolTray.appendChild(btn);
+          });
+          document.getElementById('btn-lesson-action').disabled = st.selected.length === 0;
+        }
+
+        container.appendChild(answerTray);
+        container.appendChild(poolTray);
+        redrawChips();
+      }
+
+      function renderMatchGame(ex, container) {
+        const leftItems = shuffleArray(ex.pairs.map((p, idx) => ({ id: idx, text: p.left })));
+        const rightItems = shuffleArray(ex.pairs.map((p, idx) => ({ id: idx, text: p.right })));
+        activeLesson.userAnswerState = { selectedLeft: null, selectedRight: null, matchedIds: new Set() };
+
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1';
+        const leftCol = document.createElement('div');
+        leftCol.className = 'space-y-2';
+        const rightCol = document.createElement('div');
+        rightCol.className = 'space-y-2';
+
+        function redrawMatch() {
+          const st = activeLesson.userAnswerState;
+          leftCol.innerHTML = '';
+          rightCol.innerHTML = '';
+          leftItems.forEach(item => {
+            const isMatched = st.matchedIds.has(item.id);
+            const isSel = st.selectedLeft === item.id;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.disabled = isMatched;
+            btn.className = `w-full text-left p-3 rounded-xl border-2 text-xs sm:text-sm font-extrabold ${
+              isMatched ? 'bg-emerald-50 border-emerald-600 text-emerald-800 opacity-75'
+                : isSel ? 'bg-blue-900 border-blue-950 text-white'
+                : 'bg-white border-slate-200 hover:border-blue-900 text-blue-950'
+            }`;
+            btn.textContent = (isMatched ? '✅ ' : '') + item.text;
+            btn.addEventListener('click', () => {
+              if (activeLesson.answeredCurrent || isMatched) return;
+              playTone('click');
+              st.selectedLeft = item.id;
+              checkPair();
+              redrawMatch();
+            });
+            leftCol.appendChild(btn);
+          });
+
+          rightItems.forEach(item => {
+            const isMatched = st.matchedIds.has(item.id);
+            const isSel = st.selectedRight === item.id;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.disabled = isMatched;
+            btn.className = `w-full text-left p-3 rounded-xl border-2 text-xs font-bold ${
+              isMatched ? 'bg-emerald-50 border-emerald-600 text-emerald-800 opacity-75'
+                : isSel ? 'bg-blue-900 border-blue-950 text-white'
+                : 'bg-white border-slate-200 hover:border-blue-900 text-slate-700'
+            }`;
+            btn.textContent = item.text;
+            btn.addEventListener('click', () => {
+              if (activeLesson.answeredCurrent || isMatched) return;
+              playTone('click');
+              st.selectedRight = item.id;
+              checkPair();
+              redrawMatch();
+            });
+            rightCol.appendChild(btn);
+          });
+        }
+
+        function checkPair() {
+          const st = activeLesson.userAnswerState;
+          if (st.selectedLeft !== null && st.selectedRight !== null) {
+            if (st.selectedLeft === st.selectedRight) {
+              playTone('correct');
+              st.matchedIds.add(st.selectedLeft);
+              if (st.matchedIds.size === ex.pairs.length) {
+                document.getElementById('btn-lesson-action').disabled = false;
+              }
+            } else {
+              playTone('wrong');
+              showToast('No coinciden. Intenta de nuevo.');
+            }
+            st.selectedLeft = null;
+            st.selectedRight = null;
+          }
+        }
+
+        grid.appendChild(leftCol);
+        grid.appendChild(rightCol);
+        container.appendChild(grid);
+        redrawMatch();
+      }
+
+      function renderVisualGame(ex, container) {
+        const shuffledCards = shuffleArray(ex.cards);
+        activeLesson.userAnswerState = { selectedIdx: null, cards: shuffledCards };
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1';
+
+        shuffledCards.forEach((card, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'vis-card p-3 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-900 text-center space-y-2 flex flex-col justify-between';
+          btn.innerHTML = `<div class="bg-slate-50 rounded-xl p-1 border border-slate-100">${card.svg}</div><div class="text-xs font-extrabold text-slate-700">${card.caption}</div>`;
+          btn.addEventListener('click', () => {
+            if (activeLesson.answeredCurrent) return;
+            playTone('click');
+            activeLesson.userAnswerState.selectedIdx = idx;
+            grid.querySelectorAll('.vis-card').forEach((el, i) => {
+              el.className = i === idx
+                ? 'vis-card p-3 rounded-2xl border-4 border-blue-900 bg-blue-50 text-center space-y-2 flex flex-col justify-between shadow-md'
+                : 'vis-card p-3 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-900 text-center space-y-2 flex flex-col justify-between';
+            });
+            document.getElementById('btn-lesson-action').disabled = false;
+          });
+          grid.appendChild(btn);
+        });
+        container.appendChild(grid);
+      }
+
+      function renderFillBlankGame(ex, container) {
+        const shuffledOpts = shuffleArray(ex.options.map((text, idx) => ({ text, isCorrect: idx === ex.correctIndex })));
+        activeLesson.userAnswerState = { selectedIdx: null, options: shuffledOpts };
+
+        const sentenceCard = document.createElement('div');
+        sentenceCard.className = 'p-4 rounded-2xl bg-blue-50 border-2 border-blue-900/20 text-sm sm:text-base font-extrabold text-blue-950 leading-relaxed';
+        const blankSlot = document.createElement('span');
+        blankSlot.className = 'inline-block min-w-[110px] mx-1.5 px-3 py-0.5 rounded-lg bg-white border-2 border-dashed border-red-700 text-red-700 text-center font-black';
+        blankSlot.textContent = '________';
+
+        sentenceCard.append(document.createTextNode(ex.sentenceBefore + ' '));
+        sentenceCard.appendChild(blankSlot);
+        sentenceCard.append(document.createTextNode(' ' + ex.sentenceAfter));
+        container.appendChild(sentenceCard);
+
+        const optsGrid = document.createElement('div');
+        optsGrid.className = 'grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1';
+
+        shuffledOpts.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'fb-opt duo-btn p-3 rounded-xl border-2 border-slate-300 bg-white hover:border-blue-900 font-black text-sm text-blue-950';
+          btn.textContent = opt.text;
+          btn.addEventListener('click', () => {
+            if (activeLesson.answeredCurrent) return;
+            playTone('click');
+            activeLesson.userAnswerState.selectedIdx = idx;
+            blankSlot.textContent = opt.text;
+            blankSlot.className = 'inline-block min-w-[110px] mx-1.5 px-3 py-0.5 rounded-lg bg-blue-900 text-white text-center font-black';
+            optsGrid.querySelectorAll('.fb-opt').forEach((el, i) => {
+              el.className = i === idx
+                ? 'fb-opt duo-btn p-3 rounded-xl border-2 border-blue-950 bg-blue-900 font-black text-sm text-white'
+                : 'fb-opt duo-btn p-3 rounded-xl border-2 border-slate-300 bg-white hover:border-blue-900 font-black text-sm text-blue-950';
+            });
+            document.getElementById('btn-lesson-action').disabled = false;
+          });
+          optsGrid.appendChild(btn);
+        });
+        container.appendChild(optsGrid);
+      }
+
+      function renderDictationGame(ex, container) {
+        const shuffledOpts = shuffleArray(ex.options.map((text, idx) => ({ text, isCorrect: idx === ex.correctIndex })));
+        activeLesson.userAnswerState = { selectedIdx: null, options: shuffledOpts };
+
+        const audioBox = document.createElement('div');
+        audioBox.className = 'p-4 rounded-2xl bg-blue-950 text-white flex items-center justify-between gap-3 shadow';
+        audioBox.innerHTML = `
+          <div class="flex items-center gap-3">
+            <button id="btn-play-dictation" type="button" class="duo-btn w-12 h-12 rounded-2xl bg-red-700 hover:bg-red-600 border-red-950 text-white text-xl flex items-center justify-center shrink-0">🔊</button>
+            <div>
+              <div class="text-xs font-black uppercase text-red-300">Reporte de Emergencia</div>
+              <div class="text-xs sm:text-sm font-bold text-blue-100">Escucha el audio y elige la transcripción correcta</div>
+            </div>
+          </div>
+          <button id="btn-slow-dictation" type="button" class="px-3 py-1.5 rounded-xl bg-blue-900 border border-blue-700 text-xs font-extrabold">🐢 Lento</button>
+        `;
+        container.appendChild(audioBox);
+
+        const fallbackNote = document.createElement('div');
+        fallbackNote.className = 'hidden p-3 rounded-xl bg-slate-100 border border-slate-300 text-xs font-bold text-slate-700';
+        fallbackNote.innerHTML = `<span class="text-blue-900 font-black">Texto de audio:</span> "${ex.audioText}"`;
+        container.appendChild(fallbackNote);
+
+        function triggerAudio(rate) {
+          if (!speakSpanish(ex.audioText, rate)) fallbackNote.classList.remove('hidden');
+        }
+        audioBox.querySelector('#btn-play-dictation').addEventListener('click', () => triggerAudio(1.0));
+        audioBox.querySelector('#btn-slow-dictation').addEventListener('click', () => triggerAudio(0.75));
+        setTimeout(() => triggerAudio(1.0), 250);
+
+        const list = document.createElement('div');
+        list.className = 'space-y-2.5 pt-1';
+        shuffledOpts.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'dic-opt w-full text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-900 font-bold text-xs sm:text-sm text-slate-700';
+          btn.textContent = opt.text;
+          btn.addEventListener('click', () => {
+            if (activeLesson.answeredCurrent) return;
+            playTone('click');
+            activeLesson.userAnswerState.selectedIdx = idx;
+            list.querySelectorAll('.dic-opt').forEach((el, i) => {
+              el.className = i === idx
+                ? 'dic-opt w-full text-left p-3.5 rounded-2xl border-2 border-blue-900 bg-blue-50 font-extrabold text-xs sm:text-sm text-blue-950'
+                : 'dic-opt w-full text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-900 font-bold text-xs sm:text-sm text-slate-700';
+            });
+            document.getElementById('btn-lesson-action').disabled = false;
+          });
+          list.appendChild(btn);
+        });
+        container.appendChild(list);
+      }
+
+      function renderSpeakingGame(ex, container) {
+        activeLesson.userAnswerState = { spokenCorrectly: false };
+        const card = document.createElement('div');
+        card.className = 'p-5 rounded-2xl bg-blue-50 border-2 border-blue-900/20 text-center space-y-4';
+        card.innerHTML = `
+          <div class="text-xs font-black uppercase text-red-700">Comando Verbal de Emergencia</div>
+          <div class="text-xl sm:text-2xl font-black text-blue-950 bg-white py-3 px-4 rounded-2xl border border-blue-200">"${ex.targetPhrase}"</div>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button id="btn-mic-speak" type="button" class="duo-btn px-5 py-3 rounded-2xl bg-red-700 hover:bg-red-600 border-red-950 text-white font-black text-xs sm:text-sm">🎙️ <span id="mic-btn-label">Hablar Comando</span></button>
+            <button id="btn-listen-sample" type="button" class="px-4 py-3 rounded-2xl bg-white border-2 border-blue-900 text-blue-950 font-extrabold text-xs">🔊 Escuchar</button>
+          </div>
+          <div id="speech-status-text" class="text-xs font-bold text-slate-500">Pronuncia la frase o usa la validación manual si no tienes micrófono.</div>
+          <button id="btn-simulate-voice" type="button" class="text-xs font-extrabold text-emerald-700 underline">Validar Comando Oral</button>
+        `;
+        container.appendChild(card);
+
+        function markOk(txt) {
+          activeLesson.userAnswerState.spokenCorrectly = true;
+          card.querySelector('#speech-status-text').innerHTML = `<span class="text-emerald-700 font-black">✅ Validado: "${txt}"</span>`;
+          document.getElementById('btn-lesson-action').disabled = false;
+          playTone('correct');
+        }
+
+        card.querySelector('#btn-listen-sample').addEventListener('click', () => speakSpanish(ex.targetPhrase, 0.95));
+        card.querySelector('#btn-simulate-voice').addEventListener('click', () => {
+          if (!activeLesson.answeredCurrent) markOk(ex.targetPhrase);
+        });
+        card.querySelector('#btn-mic-speak').addEventListener('click', () => {
+          if (activeLesson.answeredCurrent) return;
+          const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SpeechRecognition) {
+            card.querySelector('#speech-status-text').textContent = 'Usa "Validar Comando Oral" en este navegador.';
+            return;
+          }
+          try {
+            const rec = new SpeechRecognition();
+            activeSpeechRec = rec;
+            rec.lang = 'es-MX';
+            rec.onresult = (ev) => {
+              const t = (ev.results[0][0].transcript || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+              if (ex.keywords.some(k => t.includes(k))) markOk(ev.results[0][0].transcript);
+              else {
+                card.querySelector('#speech-status-text').textContent = `Se escuchó "${ev.results[0][0].transcript}". Intenta de nuevo o valida manualmente.`;
+                playTone('wrong');
+              }
+            };
+            rec.start();
+          } catch (e) {}
+        });
+      }
+
+      function renderReadingGame(ex, container) {
+        const shuffledOpts = shuffleArray(ex.options.map((text, idx) => ({ text, isCorrect: idx === ex.correctIndex })));
+        activeLesson.userAnswerState = { selectedIdx: null, options: shuffledOpts };
+
+        const docCard = document.createElement('div');
+        docCard.className = 'p-4 rounded-2xl bg-slate-50 border-2 border-blue-900/20 space-y-2';
+        docCard.innerHTML = `
+          <div class="text-[11px] font-black uppercase text-blue-900">📋 Escenario Clínico • Cnt Mexico</div>
+          <p class="text-xs sm:text-sm text-slate-800 font-semibold leading-relaxed bg-white p-3 rounded-xl border border-slate-200">${ex.passage}</p>
+          <div class="text-xs sm:text-sm font-black text-blue-950 pt-1">${ex.question}</div>
+        `;
+        container.appendChild(docCard);
+
+        const list = document.createElement('div');
+        list.className = 'space-y-2 pt-1';
+        shuffledOpts.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'rd-opt w-full text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-900 font-bold text-xs sm:text-sm text-slate-700';
+          btn.textContent = opt.text;
+          btn.addEventListener('click', () => {
+            if (activeLesson.answeredCurrent) return;
+            playTone('click');
+            activeLesson.userAnswerState.selectedIdx = idx;
+            list.querySelectorAll('.rd-opt').forEach((el, i) => {
+              el.className = i === idx
+                ? 'rd-opt w-full text-left p-3.5 rounded-2xl border-2 border-blue-900 bg-blue-50 font-extrabold text-xs sm:text-sm text-blue-950'
+                : 'rd-opt w-full text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-900 font-bold text-xs sm:text-sm text-slate-700';
+            });
+            document.getElementById('btn-lesson-action').disabled = false;
+          });
+          list.appendChild(btn);
+        });
+        container.appendChild(list);
+      }
+
+      function evaluateCurrentAnswer() {
+        const lesson = activeLesson;
+        if (!lesson) return;
+
+        if (lesson.answeredCurrent) {
+          if (appState.hearts <= 0) {
+            document.getElementById('lesson-modal').classList.add('hidden');
+            showOutOfHeartsModal();
+            return;
+          }
+          if (lesson.currentIndex + 1 < lesson.exercises.length) {
+            lesson.currentIndex += 1;
+            renderCurrentExercise();
+          } else {
+            finishLevelSuccess();
+          }
+          return;
+        }
+
+        const ex = lesson.exercises[lesson.currentIndex];
+        const st = lesson.userAnswerState;
+        let isCorrect = false;
+        let correctAnswerSummary = '';
+
+        if (ex.type === 'wordbank') {
+          isCorrect = st.selected.map(c => c.text).join(' ') === ex.targetWords.join(' ');
+          correctAnswerSummary = ex.targetWords.join(' ');
+        } else if (ex.type === 'match') {
+          isCorrect = st.matchedIds.size === ex.pairs.length;
+          correctAnswerSummary = 'Todos los pares clínicos unidos correctamente.';
+        } else if (ex.type === 'visual') {
+          const picked = st.cards[st.selectedIdx];
+          isCorrect = Boolean(picked && picked.isCorrect);
+          const rightCard = ex.cards.find(c => c.isCorrect);
+          correctAnswerSummary = rightCard ? rightCard.caption : '';
+        } else if (ex.type === 'fillblank' || ex.type === 'dictation' || ex.type === 'reading') {
+          const picked = st.options[st.selectedIdx];
+          isCorrect = Boolean(picked && picked.isCorrect);
+          correctAnswerSummary = ex.options[ex.correctIndex];
+        } else if (ex.type === 'speaking') {
+          isCorrect = Boolean(st.spokenCorrectly);
+          correctAnswerSummary = ex.targetPhrase;
+        }
+
+        lesson.answeredCurrent = true;
+        appState.totalAnswered += 1;
+
+        const footer = document.getElementById('lesson-footer');
+        const feedbackBox = document.getElementById('feedback-box');
+        const actionBtn = document.getElementById('btn-lesson-action');
+        feedbackBox.classList.remove('hidden');
+
+        if (isCorrect) {
+          playTone('correct');
+          lesson.correctInSession += 1;
+          appState.totalCorrect += 1;
+          appState.xp += 15;
+          footer.className = 'p-4 sm:px-6 border-t-2 border-emerald-500 bg-emerald-50';
+          feedbackBox.innerHTML = `
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-full bg-emerald-700 text-white flex items-center justify-center font-black text-lg shrink-0">✓</div>
+              <div>
+                <div class="font-black text-emerald-900 text-sm sm:text-base">¡Excelente dominio clínico! (+15 XP)</div>
+                <p class="text-xs sm:text-sm text-emerald-800 mt-0.5">${ex.explanation}</p>
+              </div>
+            </div>
+          `;
+          actionBtn.textContent = 'Continuar';
+          actionBtn.className = 'duo-btn w-full py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-600 border-emerald-900 text-white font-black text-base uppercase';
+        } else {
+          playTone('wrong');
+          appState.hearts = Math.max(0, appState.hearts - 1);
+          document.getElementById('lesson-hearts').textContent = appState.hearts;
+          footer.className = 'p-4 sm:px-6 border-t-2 border-red-400 bg-red-50 animate-shake';
+          feedbackBox.innerHTML = `
+            <div class="space-y-2.5 max-h-56 overflow-y-auto pr-1">
+              <div class="flex items-start gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-red-700 text-white flex items-center justify-center font-black text-base shrink-0">✕</div>
+                <div>
+                  <div class="font-black text-red-900 text-sm">Repasemos el protocolo correcto (-1 ❤️)</div>
+                  <div class="text-xs font-extrabold text-red-800 mt-0.5">Respuesta correcta: ${correctAnswerSummary}</div>
+                </div>
+              </div>
+              ${getEducationalSVG(ex.diagram)}
+              <p class="text-xs text-red-950 bg-white/85 p-2.5 rounded-xl border border-red-200 leading-snug">
+                <strong>Fundamento Manual 2026:</strong> ${ex.explanation}
+              </p>
+            </div>
+          `;
+          actionBtn.textContent = appState.hearts > 0 ? 'Entendido, Continuar' : 'Ver Resumen';
+          actionBtn.className = 'duo-btn w-full py-3.5 rounded-2xl bg-red-700 hover:bg-red-800 border-red-950 text-white font-black text-base uppercase';
+        }
+
+        saveState();
+        updateTopBar();
+      }
+
+      function finishLevelSuccess() {
+        const lesson = activeLesson;
+        document.getElementById('lesson-modal').classList.add('hidden');
+
+        let bonusXp = 25;
+        if (lesson.mode === 'level' && lesson.levelNumber) {
+          const isFirstTime = !appState.completedLevels.includes(lesson.levelNumber);
+          if (isFirstTime) appState.completedLevels.push(lesson.levelNumber);
+          bonusXp = isFirstTime ? 50 : 20;
+        }
+        appState.xp += bonusXp;
+        saveState();
+        updateTopBar();
+        renderPath();
+        renderProfile();
+        playTone('complete');
+
+        const summaryModal = document.getElementById('summary-modal');
+        const summaryCard = document.getElementById('summary-card');
+        const nextLevel = lesson.levelNumber ? Math.min(100, lesson.levelNumber + 1) : null;
+
+        summaryCard.innerHTML = `
+          <div class="text-5xl">🏆</div>
+          <h3 class="text-2xl font-black text-blue-950">${lesson.mode === 'level' ? `¡Nivel ${lesson.levelNumber} Completado!` : '¡Práctica Completada!'}</h3>
+          <div class="grid grid-cols-2 gap-3 my-2">
+            <div class="bg-blue-50 border border-blue-200 p-3 rounded-2xl">
+              <div class="text-xl font-black text-blue-950">+${bonusXp} XP</div>
+              <div class="text-xs font-bold text-blue-800">Bono</div>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-2xl">
+              <div class="text-xl font-black text-emerald-700">${lesson.correctInSession}/${lesson.exercises.length}</div>
+              <div class="text-xs font-bold text-emerald-800">Aciertos</div>
+            </div>
+          </div>
+          <div class="p-3 rounded-2xl bg-red-50 border border-red-200 space-y-2">
+            <div class="text-xs font-black text-red-900">¿Quieres el Manual Integral 2026 para repasar a fondo?</div>
+            <div class="flex gap-2 justify-center">
+              <button type="button" data-order-manual="Digital" class="duo-btn px-3 py-1.5 rounded-xl bg-emerald-700 border-emerald-900 text-white font-black text-xs">Digital</button>
+              <button type="button" data-order-manual="Impreso" class="duo-btn px-3 py-1.5 rounded-xl bg-blue-900 border-blue-950 text-white font-black text-xs">Impreso</button>
+            </div>
+          </div>
+          <div class="space-y-2 pt-1">
+            ${nextLevel && lesson.levelNumber < 100 ? `<button id="btn-next-level-now" type="button" class="duo-btn w-full py-3 rounded-2xl bg-emerald-700 border-emerald-900 text-white font-black text-sm uppercase">Siguiente: Nivel ${nextLevel} →</button>` : ''}
+            <button id="btn-summary-home" type="button" class="w-full py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:bg-slate-100">Volver</button>
+          </div>
+        `;
+        summaryModal.classList.remove('hidden');
+
+        summaryCard.querySelectorAll('[data-order-manual]').forEach(btn => {
+          btn.addEventListener('click', () => requestManual(btn.getAttribute('data-order-manual')));
+        });
+        const nextBtn = document.getElementById('btn-next-level-now');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            summaryModal.classList.add('hidden');
+            startLevel(nextLevel);
+          });
+        }
+        document.getElementById('btn-summary-home').addEventListener('click', () => {
+          summaryModal.classList.add('hidden');
+        });
+      }
+
+      function showOutOfHeartsModal() {
+        const summaryModal = document.getElementById('summary-modal');
+        const summaryCard = document.getElementById('summary-card');
+        summaryCard.innerHTML = `
+          <div class="text-5xl">💔</div>
+          <h3 class="text-xl font-black text-blue-950">¡Sin vidas disponibles!</h3>
+          <button id="btn-modal-refill" type="button" class="duo-btn w-full py-3 rounded-2xl bg-red-700 border-red-950 text-white font-black text-sm uppercase">❤️ Recargar 5 Vidas Gratis</button>
+          <button id="btn-modal-close-hearts" type="button" class="w-full py-2 rounded-xl text-xs font-extrabold text-slate-500">Ir al Manual 2026</button>
+        `;
+        summaryModal.classList.remove('hidden');
+        document.getElementById('btn-modal-refill').addEventListener('click', () => {
+          appState.hearts = 5;
+          saveState();
+          updateTopBar();
+          summaryModal.classList.add('hidden');
+          showToast('❤️ ¡5 vidas restauradas!');
+        });
+        document.getElementById('btn-modal-close-hearts').addEventListener('click', () => {
+          summaryModal.classList.add('hidden');
+          switchTab('manual');
+        });
+      }
+
+      /* =====================================================================
+         4 MINIJUEGOS ESPECIALES
+         ===================================================================== */
+      let activeMiniTimer = null;
+      function stopMiniTimer() {
+        if (activeMiniTimer) {
+          clearInterval(activeMiniTimer);
+          activeMiniTimer = null;
+        }
+      }
+      function closeMinigameArena() {
+        stopMiniTimer();
+        try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+        document.getElementById('minigame-arena').classList.add('hidden');
+        document.getElementById('minigames-hub').classList.remove('hidden');
+      }
+      function launchMinigame(gameKey) {
+        stopMiniTimer();
+        playTone('click');
+        document.getElementById('minigames-hub').classList.add('hidden');
+        const arena = document.getElementById('minigame-arena');
+        arena.classList.remove('hidden');
+        if (gameKey === 'match-madness') startMatchMadness(arena);
+        else if (gameKey === 'adventures') startAdventuresHub(arena);
+        else if (gameKey === 'ramp-up') startRampUpChallenge(arena);
+        else if (gameKey === 'stories') startStoriesHub(arena);
+      }
+
+      const MATCH_MADNESS_POOL = [
+        { term: 'X (XABCDE)', def: 'Hemorragia exanguinante' },
+        { term: 'A (XABCDE)', def: 'Vía aérea y cervical' },
+        { term: 'B (XABCDE)', def: 'Buena ventilación' },
+        { term: 'C (XABCDE)', def: 'Circulación y shock' },
+        { term: 'D (XABCDE)', def: 'Déficit neurológico ADVI' },
+        { term: 'E (XABCDE)', def: 'Exposición e hipotermia' },
+        { term: 'RCP Adulto', def: '100-120 comp/min (5-6 cm)' },
+        { term: 'Torniquete', def: '5-7 cm arriba de herida' },
+        { term: 'Regla del YO', def: 'Primero yo, después yo' },
+        { term: 'CAMALEÓN', def: 'Detección rápida de EVC' },
+        { term: 'Método RICE', def: 'Reposo, Hielo, Compresión, Elevación' },
+        { term: 'Pulso Normal', def: '60 a 100 latidos/min' }
+      ];
+
+      function startMatchMadness(arena) {
+        let timeLeft = 60, score = 0, combo = 1, poolIdx = 0;
+        const shuffledPool = shuffleArray(MATCH_MADNESS_POOL);
+        let slots = [];
+        for (let i = 0; i < 5; i++) slots.push({ id: i, ...shuffledPool[poolIdx++] });
+        let selLeft = null, selRight = null;
+        let leftColOrder = shuffleArray(slots.map(s => ({ id: s.id, text: s.term })));
+        let rightColOrder = shuffleArray(slots.map(s => ({ id: s.id, text: s.def })));
+
+        function renderBoard() {
+          arena.innerHTML = `
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+              <div class="font-black text-blue-950 text-base">⚡ Parejas Locas <span class="text-xs text-red-700">x${combo}</span></div>
+              <div class="flex items-center gap-2">
+                <span class="bg-blue-950 text-white px-3 py-1 rounded-xl text-xs font-black">${score} pts</span>
+                <span id="mm-timer" class="bg-red-700 text-white px-3 py-1 rounded-xl text-xs font-black">⏱️ ${timeLeft}s</span>
+                <button id="btn-exit-mm" type="button" class="w-8 h-8 rounded-full bg-slate-100 font-black">✕</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div id="mm-l" class="space-y-2"></div>
+              <div id="mm-r" class="space-y-2"></div>
+            </div>
+          `;
+          arena.querySelector('#btn-exit-mm').addEventListener('click', closeMinigameArena);
+          leftColOrder.forEach(item => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `w-full p-3 rounded-xl border-2 text-xs font-black ${selLeft === item.id ? 'bg-blue-900 border-blue-950 text-white' : 'bg-white border-slate-200 text-blue-950'}`;
+            b.textContent = item.text;
+            b.addEventListener('click', () => { selLeft = item.id; check(); });
+            arena.querySelector('#mm-l').appendChild(b);
+          });
+          rightColOrder.forEach(item => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `w-full p-3 rounded-xl border-2 text-xs font-bold ${selRight === item.id ? 'bg-blue-900 border-blue-950 text-white' : 'bg-white border-slate-200 text-slate-700'}`;
+            b.textContent = item.text;
+            b.addEventListener('click', () => { selRight = item.id; check(); });
+            arena.querySelector('#mm-r').appendChild(b);
+          });
+        }
+
+        function check() {
+          if (selLeft !== null && selRight !== null) {
+            if (selLeft === selRight) {
+              playTone('correct');
+              score += 10 * combo;
+              combo = Math.min(5, combo + 1);
+              const nextItem = shuffledPool[poolIdx++ % shuffledPool.length];
+              const idx = slots.findIndex(s => s.id === selLeft);
+              if (idx !== -1) slots[idx] = { id: selLeft, ...nextItem };
+              leftColOrder = shuffleArray(slots.map(s => ({ id: s.id, text: s.term })));
+              rightColOrder = shuffleArray(slots.map(s => ({ id: s.id, text: s.def })));
+            } else {
+              playTone('wrong');
+              combo = 1;
+            }
+            selLeft = null;
+            selRight = null;
+            renderBoard();
+          }
+        }
+
+        renderBoard();
+        activeMiniTimer = setInterval(() => {
+          timeLeft -= 1;
+          const tEl = document.getElementById('mm-timer');
+          if (tEl) tEl.textContent = `⏱️ ${timeLeft}s`;
+          if (timeLeft <= 0) {
+            stopMiniTimer();
+            const earnedXp = Math.max(15, Math.round(score / 4));
+            appState.xp += earnedXp;
+            if (score > (appState.bestMatchMadness || 0)) appState.bestMatchMadness = score;
+            saveState();
+            updateTopBar();
+            playTone('complete');
+            arena.innerHTML = `
+              <div class="text-center space-y-3 py-4">
+                <div class="text-4xl">⚡</div>
+                <h3 class="text-xl font-black text-blue-950">¡Tiempo terminado! ${score} pts (+${earnedXp} XP)</h3>
+                <button id="btn-back-mm" type="button" class="duo-btn px-6 py-2.5 rounded-xl bg-blue-900 border-blue-950 text-white font-black text-xs uppercase">Volver a Minijuegos</button>
+              </div>
+            `;
+            arena.querySelector('#btn-back-mm').addEventListener('click', closeMinigameArena);
+          }
+        }, 1000);
+      }
+
+      const ADVENTURES_DATA = [
+        {
+          title: 'Misión: Accidente Vial y Hemorragia',
+          steps: [
+            { loc: '1. Evaluación Inicial', svg: getEducationalSVG('3s'), text: 'Vehículo detenido en vía con tráfico activo. ¿Qué haces primero?', choices: [
+              { text: 'Evaluar las 3 S, usar EPP y asegurar el perímetro antes de acercarte.', ok: true, fb: '¡Bien! Primero tu seguridad.' },
+              { text: 'Entrar de inmediato sin revisar el entorno.', ok: false, fb: 'Riesgo de atropellamiento o peligro en escena.' }
+            ]},
+            { loc: '2. Control de Sangrado', svg: getEducationalSVG('bleeding'), text: 'El paciente presenta sangrado abundante en extremidad. ¿Qué aplicas?', choices: [
+              { text: 'Presión directa o torniquete 5-7 cm arriba de la herida (sin articulación).', ok: true, fb: '¡Correcto! Control inmediato de hemorragia.' },
+              { text: 'Darle líquidos por boca.', ok: false, fb: 'Nunca des líquidos en trauma o shock.' }
+            ]}
+          ]
+        }
+      ];
+
+      function startAdventuresHub(arena) {
+        let sIdx = 0;
+        const mission = ADVENTURES_DATA[0];
+        function renderS() {
+          const st = mission.steps[sIdx];
+          arena.innerHTML = `
+            <div class="flex items-center justify-between border-b pb-2">
+              <div class="font-black text-blue-950 text-sm">${mission.title} • ${st.loc}</div>
+              <button id="btn-ex-adv" type="button" class="w-8 h-8 rounded-full bg-slate-100 font-black">✕</button>
+            </div>
+            <div>${st.svg}</div>
+            <p class="text-xs sm:text-sm font-bold text-slate-800 bg-blue-50 p-3 rounded-xl">${st.text}</p>
+            <div id="adv-c" class="space-y-2"></div>
+            <div id="adv-f" class="hidden p-3 rounded-xl text-xs font-bold"></div>
+          `;
+          arena.querySelector('#btn-ex-adv').addEventListener('click', closeMinigameArena);
+          st.choices.forEach(ch => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'w-full text-left p-3 rounded-xl border-2 border-slate-200 hover:border-blue-900 text-xs sm:text-sm font-extrabold text-blue-950';
+            b.textContent = ch.text;
+            b.addEventListener('click', () => {
+              const f = arena.querySelector('#adv-f');
+              f.classList.remove('hidden');
+              if (ch.ok) {
+                playTone('correct');
+                f.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-600 text-emerald-900 text-xs font-bold space-y-2';
+                f.innerHTML = `<div>✅ ${ch.fb}</div><button id="btn-adv-nxt" type="button" class="duo-btn px-4 py-1.5 rounded-lg bg-emerald-700 border-emerald-900 text-white font-black text-xs">${sIdx + 1 < mission.steps.length ? 'Siguiente →' : 'Terminar (+35 XP)'}</button>`;
+                f.querySelector('#btn-adv-nxt').addEventListener('click', () => {
+                  if (sIdx + 1 < mission.steps.length) { sIdx++; renderS(); }
+                  else { appState.xp += 35; saveState(); updateTopBar(); playTone('complete'); closeMinigameArena(); showToast('🏆 ¡Aventura completada! +35 XP'); }
+                });
+              } else {
+                playTone('wrong');
+                f.className = 'p-3 rounded-xl bg-red-50 border border-red-400 text-red-900 text-xs font-bold';
+                f.textContent = `⚠️ ${ch.fb}`;
+              }
+            });
+            arena.querySelector('#adv-c').appendChild(b);
+          });
+        }
+        renderS();
+      }
+
+      const RAMP_UP_QUESTIONS = [
+        { q: '¿Número de emergencias en México?', opts: ['9-1-1', '060', '9-9-9'], ans: 0 },
+        { q: '¿Ritmo de compresiones RCP adulto?', opts: ['100 a 120/min', '50/min', '160/min'], ans: 0 },
+        { q: '¿Distancia del torniquete arriba de herida?', opts: ['5 a 7 cm', '1 cm', '25 cm'], ans: 0 },
+        { q: '¿Qué significa CA en CAMALEÓN?', opts: ['CAra colgada', 'CAlor', 'CAída'], ans: 0 }
+      ];
+
+      function startRampUpChallenge(arena) {
+        let timeLeft = 45, score = 0, qIdx = 0;
+        const pool = shuffleArray(RAMP_UP_QUESTIONS);
+        function renderQ() {
+          const item = pool[qIdx % pool.length];
+          const opts = shuffleArray(item.opts.map((t, i) => ({ t, ok: i === item.ans })));
+          arena.innerHTML = `
+            <div class="flex items-center justify-between">
+              <div class="font-black text-blue-950 text-sm">⏱️ Contrarreloj • ${score} pts</div>
+              <button id="btn-ex-ru" type="button" class="w-8 h-8 rounded-full bg-slate-100 font-black">✕</button>
+            </div>
+            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+              <div id="ru-bar" class="h-full bg-red-700" style="width:${(timeLeft / 45) * 100}%"></div>
+            </div>
+            <div class="p-4 rounded-2xl bg-blue-50 font-black text-blue-950 text-center">${item.q}</div>
+            <div id="ru-o" class="space-y-2"></div>
+          `;
+          arena.querySelector('#btn-ex-ru').addEventListener('click', closeMinigameArena);
+          opts.forEach(o => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'duo-btn w-full p-3 rounded-xl border-2 border-slate-300 bg-white font-black text-sm text-blue-950';
+            b.textContent = o.t;
+            b.addEventListener('click', () => {
+              if (o.ok) { playTone('correct'); score += 15; timeLeft = Math.min(45, timeLeft + 3); }
+              else { playTone('wrong'); timeLeft = Math.max(1, timeLeft - 3); }
+              qIdx++;
+              renderQ();
+            });
+            arena.querySelector('#ru-o').appendChild(b);
+          });
+        }
+        renderQ();
+        activeMiniTimer = setInterval(() => {
+          timeLeft -= 1;
+          const bar = document.getElementById('ru-bar');
+          if (bar) bar.style.width = `${Math.max(0, (timeLeft / 45) * 100)}%`;
+          if (timeLeft <= 0) {
+            stopMiniTimer();
+            const earnedXp = Math.max(15, Math.round(score / 3));
+            appState.xp += earnedXp;
+            if (score > (appState.bestRampUp || 0)) appState.bestRampUp = score;
+            saveState();
+            updateTopBar();
+            playTone('complete');
+            arena.innerHTML = `<div class="text-center space-y-3 py-4"><h3 class="text-xl font-black text-blue-950">¡Tiempo! ${score} pts (+${earnedXp} XP)</h3><button id="btn-bk-ru" type="button" class="duo-btn px-6 py-2.5 rounded-xl bg-red-700 border-red-950 text-white font-black text-xs uppercase">Volver</button></div>`;
+            arena.querySelector('#btn-bk-ru').addEventListener('click', closeMinigameArena);
+          }
+        }, 1000);
+      }
+
+      function startStoriesHub(arena) {
+        arena.innerHTML = `
+          <div class="flex items-center justify-between border-b pb-2">
+            <div class="font-black text-indigo-950 text-sm">🎭 Cuento y Roleplay: Llamada al 9-1-1</div>
+            <button id="btn-ex-st" type="button" class="w-8 h-8 rounded-full bg-slate-100 font-black">✕</button>
+          </div>
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-black text-indigo-950">Operador 9-1-1</span>
+              <button id="btn-sp-st" type="button" class="text-xs font-extrabold text-indigo-700 underline">🔊 Escuchar</button>
+            </div>
+            <p id="st-dialogue" class="text-xs sm:text-sm font-bold text-slate-800">"Emergencias 9-1-1, indique ubicación exacta, qué ocurre y si el paciente responde."</p>
+          </div>
+          <button id="btn-st-ans" type="button" class="duo-btn w-full p-3 rounded-xl bg-indigo-900 border-indigo-950 text-white font-black text-xs sm:text-sm">
+            Responder con protocolo completo (+25 XP)
+          </button>
+        `;
+        arena.querySelector('#btn-ex-st').addEventListener('click', closeMinigameArena);
+        arena.querySelector('#btn-sp-st').addEventListener('click', () => speakSpanish(arena.querySelector('#st-dialogue').textContent));
+        arena.querySelector('#btn-st-ans').addEventListener('click', () => {
+          playTone('complete');
+          appState.xp += 25;
+          saveState();
+          updateTopBar();
+          closeMinigameArena();
+          showToast('🎭 ¡Roleplay completado! +25 XP');
+        });
+      }
+
+      /* =====================================================================
+         NAVEGACIÓN Y EVENTOS
+         ===================================================================== */
+      function switchTab(tabName) {
+        stopMiniTimer();
+        ['learn', 'games', 'manual', 'profile'].forEach(t => {
+          const sec = document.getElementById(`tab-${t}`);
+          if (sec) sec.classList.toggle('hidden', t !== tabName);
+        });
+        document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+          const active = btn.getAttribute('data-tab') === tabName;
+          btn.className = active
+            ? 'nav-tab-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl bg-blue-950 text-white font-black text-[11px] sm:text-xs border border-blue-900'
+            : 'nav-tab-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-600 hover:bg-slate-100 font-extrabold text-[11px] sm:text-xs';
+        });
+        if (tabName === 'profile') renderProfile();
+        if (tabName === 'games') closeMinigameArena();
+      }
+
+      function renderDynamicsPickerModal() {
+        const grid = document.getElementById('dynamics-list-grid');
+        grid.innerHTML = '';
+        DYNAMICS_META.forEach(d => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'p-3.5 rounded-2xl border-2 border-slate-200 hover:border-blue-900 bg-slate-50 text-left space-y-1';
+          card.innerHTML = `<div class="text-xl">${d.icon}</div><div class="text-xs sm:text-sm font-black text-blue-950">${d.name}</div><div class="text-[11px] font-semibold text-slate-600">${d.desc}</div>`;
+          card.addEventListener('click', () => startDynamicPractice(d.type, d.name));
+          grid.appendChild(card);
+        });
+      }
+
+      function bindGlobalEvents() {
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+          });
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          const b = document.getElementById('btn-install-pwa');
+          if (b) b.classList.remove('hidden');
+        });
+
+        window.addEventListener('appinstalled', () => {
+          trackEvent('Instalacion_PWA');
+          showToast('📲 ¡App de Cnt Mexico instalada!');
+        });
+
+        const installBtn = document.getElementById('btn-install-pwa');
+        if (installBtn) {
+          installBtn.addEventListener('click', async () => {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') {
+              trackEvent('Instalacion_PWA');
+            }
+            deferredInstallPrompt = null;
+            installBtn.classList.add('hidden');
+          });
+        }
+
+        document.querySelectorAll('[data-order-manual]').forEach(btn => {
+          btn.addEventListener('click', () => requestManual(btn.getAttribute('data-order-manual')));
+        });
+
+        document.getElementById('btn-open-register').addEventListener('click', () => {
+          if (appState.userLead) {
+            document.getElementById('reg-name').value = appState.userLead.nombre || '';
+            document.getElementById('reg-whatsapp').value = appState.userLead.whatsapp || '';
+            document.getElementById('reg-email').value = appState.userLead.correo || '';
+            document.getElementById('reg-profile').value = appState.userLead.perfil || 'Público general / Familia';
+          }
+          document.getElementById('register-modal').classList.remove('hidden');
+        });
+
+        document.getElementById('btn-close-register').addEventListener('click', () => {
+          document.getElementById('register-modal').classList.add('hidden');
+        });
+
+        document.getElementById('user-register-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nombre = document.getElementById('reg-name').value.trim();
+          const whatsapp = document.getElementById('reg-whatsapp').value.trim();
+          const correo = document.getElementById('reg-email').value.trim();
+          const perfil = document.getElementById('reg-profile').value;
+          if (!nombre || !whatsapp) return;
+
+          appState.userLead = { nombre, whatsapp, correo, perfil };
+          appState.playerName = nombre;
+          saveState();
+          trackEvent('Registro');
+          renderProfile();
+          document.getElementById('register-modal').classList.add('hidden');
+          showToast('✅ ¡Registro guardado en Cnt Mexico!');
+        });
+
+        document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            playTone('click');
+            switchTab(btn.getAttribute('data-tab'));
+          });
+        });
+
+        document.querySelectorAll('[data-launch-minigame]').forEach(btn => {
+          btn.addEventListener('click', () => launchMinigame(btn.getAttribute('data-launch-minigame')));
+        });
+
+        document.getElementById('btn-practice-dynamics').addEventListener('click', () => {
+          renderDynamicsPickerModal();
+          document.getElementById('dynamics-picker-modal').classList.remove('hidden');
+        });
+
+        document.getElementById('btn-close-dynamics-picker').addEventListener('click', () => {
+          document.getElementById('dynamics-picker-modal').classList.add('hidden');
+        });
+
+        document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+          appState.soundEnabled = !appState.soundEnabled;
+          saveState();
+          updateTopBar();
+          showToast(appState.soundEnabled ? '🔊 Sonidos activados' : '🔇 Sonidos silenciados');
+        });
+
+        document.getElementById('btn-jump-current').addEventListener('click', () => {
+          const anchor = document.getElementById('current-level-anchor');
+          if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        document.getElementById('manual-search').addEventListener('input', (e) => {
+          renderManual(e.target.value);
+        });
+
+        document.getElementById('player-name-input').addEventListener('input', (e) => {
+          appState.playerName = e.target.value.trim() || 'Primer Respondiente CNT';
+          saveState();
+          document.getElementById('diploma-student-name').textContent = appState.playerName;
+        });
+
+        document.getElementById('btn-refill-hearts').addEventListener('click', () => {
+          appState.hearts = 5;
+          saveState();
+          updateTopBar();
+          showToast('❤️ ¡Vidas recargadas (5/5)!');
+        });
+
+        document.getElementById('btn-print-diploma').addEventListener('click', () => window.print());
+
+        const resetBtn = document.getElementById('btn-reset-progress');
+        let confirmPending = false;
+        resetBtn.addEventListener('click', () => {
+          if (!confirmPending) {
+            confirmPending = true;
+            resetBtn.textContent = '⚠️ Haz clic de nuevo en 4 seg para confirmar reinicio';
+            setTimeout(() => {
+              confirmPending = false;
+              resetBtn.textContent = 'Reiniciar todo el progreso de la cuenta';
+            }, 4000);
+            return;
+          }
+          appState = Object.assign({}, DEFAULT_STATE, { completedLevels: [], eventLog: [] });
+          saveState();
+          updateTopBar();
+          renderPath();
+          renderProfile();
+          showToast('Progreso reiniciado.');
+        });
+
+        document.getElementById('btn-close-lesson').addEventListener('click', () => {
+          try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+          document.getElementById('lesson-modal').classList.add('hidden');
+          activeLesson = null;
+        });
+
+        document.getElementById('btn-lesson-action').addEventListener('click', evaluateCurrentAnswer);
+      }
+
+      function initApp() {
+        bindGlobalEvents();
+        updateTopBar();
+        renderPath();
+        renderManual();
+        renderProfile();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
         initApp();
-      };
-      grid.appendChild(card);
-    });
-  }
-
-  function buyHearts() {
-    if (state.gems < 20) {
-      alert("Necesitas 20 💎 para recargar corazones.");
-      return;
-    }
-    state.gems -= 20;
-    state.hearts = 5;
-    saveState();
-    alert("❤️ ¡Corazones recargados al máximo!");
-  }
-
-  function resetAccount() {
-    if (confirm("¿Seguro que deseas cerrar sesión y borrar el progreso local para probar un nuevo registro?")) {
-      localStorage.removeItem("cnt_pa_state");
-      location.reload();
-    }
-  }
-
-  initApp();
-</script>
+      }
+    })();
+  </script>
 </body>
 </html>
