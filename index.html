@@ -565,12 +565,12 @@
       'use strict';
 
       /* =====================================================================
-         CONFIGURACIÓN DE WEB APP (PWA), REGISTRO Y VENTAS DE MANUAL
+         CONFIGURACIÓN DE WEB APP (PWA), REGISTRO EN GOOGLE SHEETS Y MANUAL
          ===================================================================== */
-      const APPS_SCRIPT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyHB3GSV7crMUlycx0hijLimBi0ByPEFOQ0R_f5bNDfl6yFF-YsvyBQVE16BQTHIwRM/exec';
+      const APPS_SCRIPT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzDRKrzxTMIYCuCWSJrwdigyjz12pYi55XjUEUEnram5XAIQHwJ1HyMtGMk9zG5ADsI/exec';
       const WHATSAPP_CNT_MEXICO = '527353461113';
 
-      const STORAGE_KEY = 'cnt_mexico_pa_2026_v5';
+      const STORAGE_KEY = 'cnt_mexico_pa_2026_v6';
       let memoryFallbackStorage = null;
       let deferredInstallPrompt = null;
 
@@ -616,16 +616,42 @@
         safeSetStorage(appState);
       }
 
+      function sendToGoogleSheets(payload) {
+        if (!APPS_SCRIPT_ENDPOINT) return;
+        const bodyStr = JSON.stringify(payload);
+        try {
+          fetch(APPS_SCRIPT_ENDPOINT, {
+            method: 'POST',
+            mode: 'no-cors',
+            keepalive: true,
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: bodyStr
+          }).catch(() => {
+            if (navigator.sendBeacon) {
+              navigator.sendBeacon(APPS_SCRIPT_ENDPOINT, new Blob([bodyStr], { type: 'text/plain;charset=utf-8' }));
+            }
+          });
+        } catch (err) {
+          try {
+            if (navigator.sendBeacon) {
+              navigator.sendBeacon(APPS_SCRIPT_ENDPOINT, new Blob([bodyStr], { type: 'text/plain;charset=utf-8' }));
+            }
+          } catch (e2) {}
+        }
+      }
+
       function trackEvent(eventName, extra = {}) {
         const currentLvl = getCurrentUnlockedLevel();
+        const completedCount = appState.completedLevels.length;
         const payload = {
-          fecha: new Date().toLocaleString('es-MX'),
+          fecha: new Date().toISOString(),
           nombre: (appState.userLead && appState.userLead.nombre) || appState.playerName || 'Invitado',
           whatsapp: (appState.userLead && appState.userLead.whatsapp) || '',
           correo: (appState.userLead && appState.userLead.correo) || '',
           perfil: (appState.userLead && appState.userLead.perfil) || 'Sin registrar',
           evento: eventName,
           nivel: currentLvl,
+          niveles_completados: completedCount,
           xp: appState.xp,
           ...extra
         };
@@ -635,15 +661,7 @@
           appState.eventLog = appState.eventLog.slice(-200);
         }
         saveState();
-
-        if (APPS_SCRIPT_ENDPOINT) {
-          fetch(APPS_SCRIPT_ENDPOINT, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-          }).catch(() => {});
-        }
+        sendToGoogleSheets(payload);
       }
 
       function requestManual(formatType) {
@@ -923,7 +941,7 @@
         ], explanation: 'RICE controla el edema y el dolor en esguinces y distensiones.' },
         { id: 'mt_4', module: 5, type: 'match', diagram: 'bleeding', prompt: 'Empareja cada tipo de hemorragia con su manejo correcto:', pairs: [
           { left: 'Arterial exanguinante', right: 'Torniquete 5-7 cm arriba de herida en extremidad' },
-          { left: 'Objeto empalado', right: 'NO retirar; estabilizar con gasas alrededor' },
+          { left: 'Objeto empalado', right: 'NO extraer; estabilizar con gasas alrededor' },
           { left: 'Epistaxis (nariz)', right: 'Cabeza hacia adelante y presionar alas nasales' },
           { left: 'Parte amputada', right: 'Gasa húmeda en bolsa sellada dentro de bolsa con hielo' }
         ], explanation: 'Cada tipo de sangrado requiere una técnica específica para evitar agravar la lesión.' },
@@ -1836,13 +1854,24 @@
         document.getElementById('lesson-modal').classList.add('hidden');
 
         let bonusXp = 25;
+        let isFirstTime = false;
         if (lesson.mode === 'level' && lesson.levelNumber) {
-          const isFirstTime = !appState.completedLevels.includes(lesson.levelNumber);
+          isFirstTime = !appState.completedLevels.includes(lesson.levelNumber);
           if (isFirstTime) appState.completedLevels.push(lesson.levelNumber);
           bonusXp = isFirstTime ? 50 : 20;
         }
         appState.xp += bonusXp;
         saveState();
+
+        if (lesson.mode === 'level' && lesson.levelNumber) {
+          trackEvent('Nivel_Completado', {
+            nivel_completado: lesson.levelNumber,
+            primera_vez: isFirstTime,
+            aciertos: lesson.correctInSession,
+            total_preguntas: lesson.exercises.length
+          });
+        }
+
         updateTopBar();
         renderPath();
         renderProfile();
@@ -2293,7 +2322,7 @@
           trackEvent('Registro');
           renderProfile();
           document.getElementById('register-modal').classList.add('hidden');
-          showToast('✅ ¡Registro guardado en Cnt Mexico!');
+          showToast('✅ ¡Registro guardado y enviado a Cnt Mexico!');
         });
 
         document.querySelectorAll('.nav-tab-btn').forEach(btn => {
